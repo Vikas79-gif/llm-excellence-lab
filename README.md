@@ -57,6 +57,29 @@ MCP (8) · Chat with X (7) · Memory (7) · Voice (4) · Always-on (2) · Fine-t
 
 ---
 
+## 🖼️ Showcase
+
+Real demos & diagrams from the apps in this repo (all paths are in-tree, so they render on GitHub):
+
+| | |
+|---|---|
+| ![Generative UI — AI Knowledge Explorer](generative_ui_agents/ai-knowledge-explorer/demo.gif) | ![Streaming AI Chatbot](advanced_llm_apps/chat_with_X_tutorials/streaming_ai_chatbot/docs/images/streaming-ai-chatbot.gif) |
+| **Generative UI** — AI Knowledge Explorer live demo (`generative_ui_agents/ai-knowledge-explorer/`) | **Chat with X** — streaming AI chatbot demo (`advanced_llm_apps/chat_with_X_tutorials/streaming_ai_chatbot/`) |
+| ![Chat with Tarots](advanced_llm_apps/chat-with-tarots/data/readme/TheMagicianAI.gif) | ![Earnings Call Analyst — architecture](advanced_ai_agents/single_agent_apps/earnings_call_analyst_agent/assets/earnings-call-analyst-agent-architecture.png) |
+| **Chat with X** — AI tarot reading over images (`advanced_llm_apps/chat-with-tarots/`) | **Advanced** — earnings call analyst agent architecture (`advanced_ai_agents/single_agent_apps/earnings_call_analyst_agent/`) |
+| ![Multimodal Agentic RAG — architecture](rag_tutorials/multimodal_agentic_rag/assets/multimodal-agentic-rag-architecture.png) | ![Multimodal Video Moment Finder](advanced_llm_apps/multimodal_video_moment_finder/assets/hero_banner.png) |
+| **RAG** — multimodal agentic RAG pipeline (`rag_tutorials/multimodal_agentic_rag/`) | **Memory** — multimodal video moment finder (`advanced_llm_apps/multimodal_video_moment_finder/`) |
+| ![Always-on HN Briefing Agent](always_on_agents/always_on_hn_briefing_agent/assets/always-on-hn-briefing-agent.png) | ![Voice — Insurance Claim Live Agent Team](voice_ai_agents/insurance_claim_live_agent_team/assets/insurance-claim-live-agent-team-notebook.png) |
+| **Always-on** — Hacker News briefing agent (`always_on_agents/always_on_hn_briefing_agent/`) | **Voice** — insurance claim live agent team (`voice_ai_agents/insurance_claim_live_agent_team/`) |
+| ![AI Speech Trainer — home](advanced_ai_agents/multi_agent_apps/ai_speech_trainer_agent/visuals/home.png) | ![AI Speech Trainer — feedback](advanced_ai_agents/multi_agent_apps/ai_speech_trainer_agent/visuals/feedback.png) |
+| **Multi-agent Teams** — AI speech trainer: home screen & feedback loop (`advanced_ai_agents/multi_agent_apps/ai_speech_trainer_agent/`) | |
+
+**MCP suite** — the 8 apps under `mcp_ai_agents/` are Streamlit UIs; launch them with
+`python mcp_run_all_venv.py` and open ports 8501–8508 (screenshots belong in this gallery —
+drop a `.png` per app in `docs/showcase/` and add it to the table above).
+
+---
+
 ## ⚙️ Setup (Procedure)
 
 **Prerequisites:** Python 3.10+ (3.14 tested), Node.js 18+ (for `npx` MCP servers), Docker (GitHub MCP server), ~2 GB disk.
