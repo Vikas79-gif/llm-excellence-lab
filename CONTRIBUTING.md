@@ -48,3 +48,15 @@ Before opening your PR:
 - [ ] Deterministic offline unit tests or skill evals are included and pass locally.
 - [ ] No secrets, `.env` files, build artifacts, or >2 MB media binaries are committed.
 - [ ] Relevant `README.md` index (and `agent_skills/registry.json` for skills) is updated.
+
+## Contributors
+
+Primary contributors to this lab (in order of contributions):
+
+| Contributor | Role | GitHub |
+|-------------|------|--------|
+| Vikas79-gif | Lab owner & primary contributor — organization, demo suite, pinned MCP env, Gemini layer, CI/CD | [Vikas79-gif](https://github.com/Vikas79-gif) |
+| Shubhamsaboo | Author of the base [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) collection this lab builds on (Apache-2.0) | [Shubhamsaboo](https://github.com/Shubhamsaboo) |
+
+Want to be listed here? Open a PR (any app, skill, doc, or roadmap item — see
+[Future Scope](README.md#-future-scope)) and your name goes in this table on merge.
