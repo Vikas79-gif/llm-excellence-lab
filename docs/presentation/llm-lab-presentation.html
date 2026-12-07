@@ -174,17 +174,16 @@
     <li>Deep Dive — How MCP Works Internally <span class="pg">10</span></li>
     <li>Deep Dive — Agent Loops &amp; Multi-Agent Internals <span class="pg">11</span></li>
     <li>Deep Dive — Demo Suite Mechanics <span class="pg">12</span></li>
-    <li>Deep Dive — Agent Skills Registry <span class="pg">13</span></li>
-    <li>Deep Dive — RAG Pipeline Internals <span class="pg">14</span></li>
-    <li>Deep Dive — CI Pipeline Internals <span class="pg">15</span></li>
-    <li>Setup Procedure <span class="pg">16</span></li>
-    <li>Run Procedure <span class="pg">17</span></li>
-    <li>Testing &amp; Verification <span class="pg">18</span></li>
-    <li>Deployment — CI/CD + Server <span class="pg">19</span></li>
-    <li>Key Protocol &amp; Security <span class="pg">20</span></li>
-    <li>Troubleshooting <span class="pg">21</span></li>
-    <li>Future Scope <span class="pg">22</span></li>
-    <li>Expected Q&amp;A (interview-ready) <span class="pg">23</span></li>
+    <li>Deep Dive — Agent Skills &amp; RAG Internals <span class="pg">13</span></li>
+    <li>Deep Dive — CI &amp; Launcher Internals <span class="pg">14</span></li>
+    <li>Setup Procedure <span class="pg">15</span></li>
+    <li>Run Procedure <span class="pg">16</span></li>
+    <li>Testing &amp; Verification <span class="pg">17</span></li>
+    <li>Deployment — CI/CD + Server <span class="pg">18</span></li>
+    <li>Key Protocol &amp; Security <span class="pg">19</span></li>
+    <li>Troubleshooting <span class="pg">20</span></li>
+    <li>Future Scope <span class="pg">21</span></li>
+    <li>Expected Q&amp;A (interview-ready) <span class="pg">22</span></li>
   </ol>
 </section>
 
@@ -612,9 +611,9 @@ python -m venv .venv-mcp
   </div>
 </section>
 
-<!-- ============ 18 TESTING ============ -->
+<!-- ============ 17 TESTING ============ -->
 <section class="page">
-  <h2><span class="num">18</span> Testing &amp; Verification</h2>
+  <h2><span class="num">15</span> Testing &amp; Verification</h2>
   <table>
     <tr><th>Suite</th><th>Covers</th><th>Keys?</th><th>Result</th></tr>
     <tr><td><code>run_all_demos.py</code></td><td>every one of the 15 categories, scripted</td><td>none</td><td>7/7</td></tr>
@@ -629,9 +628,9 @@ python -m venv .venv-mcp
   </div>
 </section>
 
-<!-- ============ 19 DEPLOYMENT ============ -->
+<!-- ============ 18 DEPLOYMENT ============ -->
 <section class="page">
-  <h2><span class="num">19</span> Deployment — CI/CD + Server</h2>
+  <h2><span class="num">16</span> Deployment — CI/CD + Server</h2>
   <h3>11a · GitHub Actions (<code>.github/workflows/lab-ci.yml</code>) — 3 secret-free jobs on push/PR</h3>
   <div class="flow">
     <div class="fnode a">push / PR</div><span class="arrow">→</span>
@@ -655,9 +654,9 @@ python mcp_run_all_venv.py --keep                # all 8 up on 8501–8508</pre>
   </table>
 </section>
 
-<!-- ============ 20 KEY PROTOCOL ============ -->
+<!-- ============ 19 KEY PROTOCOL ============ -->
 <section class="page">
-  <h2><span class="num">20</span> Key Protocol &amp; Security</h2>
+  <h2><span class="num">17</span> Key Protocol &amp; Security</h2>
   <table>
     <tr><th>✅ Do</th><th>❌ Don't</th></tr>
     <tr><td>Keep all MCP work inside <code>.venv-mcp</code></td><td>Run MCP apps from the global env (version drift)</td></tr>
@@ -674,9 +673,9 @@ python mcp_run_all_venv.py --keep                # all 8 up on 8501–8508</pre>
   </table>
 </section>
 
-<!-- ============ 21 TROUBLESHOOTING ============ -->
+<!-- ============ 20 TROUBLESHOOTING ============ -->
 <section class="page">
-  <h2><span class="num">21</span> Troubleshooting (top 8)</h2>
+  <h2><span class="num">18</span> Troubleshooting (top 8)</h2>
   <table>
     <tr><th>Symptom</th><th>Cause → Fix</th></tr>
     <tr><td><code>ImportError: MultiMCPTools</code></td><td>Global Python has agno 3.x → run from <code>.venv-mcp</code> (pinned 2.9.0)</td></tr>
@@ -690,9 +689,9 @@ python mcp_run_all_venv.py --keep                # all 8 up on 8501–8508</pre>
   </table>
 </section>
 
-<!-- ============ 22 FUTURE SCOPE ============ -->
+<!-- ============ 21 FUTURE SCOPE ============ -->
 <section class="page">
-  <h2><span class="num">22</span> Future Scope (roadmap)</h2>
+  <h2><span class="num">19</span> Future Scope (roadmap)</h2>
   <div class="grid2">
     <div class="card">
       <h3><span class="pill">near-term</span></h3>
@@ -729,9 +728,9 @@ python mcp_run_all_venv.py --keep                # all 8 up on 8501–8508</pre>
   </div>
 </section>
 
-<!-- ============ 23 QA ============ -->
+<!-- ============ 22 QA ============ -->
 <section class="page">
-  <h2><span class="num">23</span> Expected Q&amp;A — interview-ready</h2>
+  <h2><span class="num">20</span> Expected Q&amp;A — interview-ready</h2>
   <table>
     <tr><th>Question</th><th>Answer (30 s)</th></tr>
     <tr><td>What is this repo, in one line?</td><td>A 238-app, 15-category LLM agent collection with a scripted demo suite, a pinned MCP env, and a provider-agnostic LLM layer — clone → run → verify → deploy.</td></tr>
