@@ -16,6 +16,7 @@ SETUP → ORGANIZE (15 categories) → ENVIRONMENT → CONFIGURE KEYS (.env) →
 **Start here:** Quick Start (60 seconds) → Workflow Diagram → Setup → Run → Deployment
 **Reference:** Repository Layout · Showcase · Protocol Summary (Do / Don't) · Environment Variable Reference · CI/Reproduction Script
 **Diagnose:** Troubleshooting & FAQ · Full App Catalog (all 238 apps, linked)
+**Plan:** Future Scope (near-term → long-term roadmap)
 
 ---
 
@@ -81,6 +82,35 @@ Sidebar fields in each Streamlit UI mirror these — typed values win over `.env
 - **Can I use a local LLM (Ollama)?** — Yes, same mechanism: `OPENAI_BASE_URL=http://localhost:11434/v1`, `OPENAI_MODEL=llama3.2`, any non-empty `OPENAI_API_KEY`.
 - **Do I need a browser to use the MCP apps?** — No: they're headless-testable (health check is HTTP), but the UI is Streamlit, so queries are entered there.
 - **How do I add a new app to the catalog?** — Drop it in the right category folder, run `python index_apps.py`, then `python generate_readme_catalog.py`.
+
+---
+
+## 🔭 Future Scope
+
+Roadmap — each item is scoped against a real gap in today's repo, ordered by effort.
+
+**Near-term (this quarter)**
+
+- [ ] **Live-LLM CI** — extend `lab-ci.yml` with a 4th job that runs one real query per agent using repo secrets (`OPENAI_API_KEY` or the Gemini pair), so "scaffolding works" upgrades to "agents answer".
+- [ ] **Un-hardwire the router** — `multi_mcp_agent_router` is the only app locked to Anthropic (`claude-sonnet-5-5`); apply the same `OPENAI_BASE_URL`/`OPENAI_MODEL` env layer used in the other 6 apps (or add a provider picker in its UI).
+- [ ] **MCP screenshot gallery** — the Showcase table has a placeholder for the 8 Streamlit apps; capture each running UI to `docs/showcase/` and add it to the grid.
+- [ ] **`.env` preflight check** — `mcp_run_all_venv.py` prints which key/base_url are active; add a non-zero exit with a clear message when `OPENAI_API_KEY` is missing for a live run.
+
+**Mid-term (2–3 quarters)**
+
+- [ ] **Containerize the suite** — a `Dockerfile` + `docker-compose.yml` that spins up all 8 apps + Docker (for the GitHub MCP server) + a reverse proxy in one `docker compose up`; systemd unit becomes optional.
+- [ ] **Provider matrix** — document + CI-test a second LLM provider end-to-end (Ollama local or Anthropic) to prove the OpenAI-compatible layer is provider-agnostic, not just Gemini-friendly.
+- [ ] **Per-app requirements** — `app_index.json` tracks `has_requirements`; surface a one-click `install` step in `navigator.py` so any of the 238 apps can be launched from the CLI with its own deps resolved.
+- [ ] **Observability** — wire the OpenAI SDK/Strands/Agno apps into one trace view (OpenTelemetry or LangSmith), with a single "which MCP tools were called" panel per run.
+
+**Long-term (this year)**
+
+- [ ] **Unified gateway** — a single FastAPI/Gradio front door that routes to the right agent (replacing the per-app router) and exposes all 8 MCP apps under one chat surface with per-app auth profiles.
+- [ ] **Agent-to-agent composition** — treat the 55 Multi-agent Teams + 8 MCP apps as a typed tool registry, so a planner agent can delegate to travel-planner / github / notion sub-agents via MCP.
+- [ ] **Benchmarks & regression** — a repeatable eval harness (cost, latency, tool-call success rate) run on each `main` push, with results published to a dashboard.
+- [ ] **Self-healing setup** — a `make doctor` / `python doctor.py` that detects version drift (agno/mcp), missing Node/Docker, and key misconfig, and prints the exact fix — turning the Troubleshooting table into a runnable check.
+
+> Contribute any of these: open an issue first (see `.github/ISSUE_TEMPLATE/`), label it `roadmap`, and PRs are welcome.
 
 ---
 
