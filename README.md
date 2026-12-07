@@ -43,8 +43,8 @@ machine from clone to running agents end-to-end.
 | [③ Troubleshooting & FAQ](#troubleshooting) | [⑧ Setup](#setup) |
 | [④ Future Scope](#future-scope) | [⑨ Run](#run) |
 | [⑤ Workflow Diagram](#workflow) | [⑩ Deployment](#deployment) |
-|  | [⑪ Protocol Summary](#protocol) |
-|  | [⑫ CI / Reproduction](#ci-reproduction) |
+| [⑪ Protocol Summary](#protocol) | [⑫ CI / Reproduction](#ci-reproduction) |
+| **[📄 Presentation PDF — full procedure, architecture & internals](docs/presentation/LLM_LAB_PRESENTATION.pdf)** | |
 | **[🔗 Full App Catalog — all 238 apps](#full-app-catalog)** | |
 
 ---

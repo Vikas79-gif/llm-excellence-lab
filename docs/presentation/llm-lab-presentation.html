@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LLM Excellence Lab — Full Presentation</title>
+<style>
+  :root {
+    --ink: #1a2233;
+    --muted: #5a6678;
+    --line: #e3e8f0;
+    --bg: #ffffff;
+    --accent: #3b82f6;
+    --accent-2: #10b981;
+    --accent-3: #a855f7;
+    --accent-4: #f59e0b;
+    --accent-5: #ec4899;
+    --chip: #eef3ff;
+    --code-bg: #f5f7fa;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    font-size: 11.5pt;
+    line-height: 1.55;
+  }
+  .page {
+    page-break-after: always;
+    padding: 42pt 48pt;
+    min-height: 742pt;
+    position: relative;
+  }
+  .page:last-child { page-break-after: auto; }
+  .page::after {
+    content: "LLM Excellence Lab — Full Presentation";
+    position: absolute;
+    bottom: 14pt;
+    left: 48pt;
+    right: 48pt;
+    font-size: 8pt;
+    color: #9aa4b5;
+    border-top: 1px solid var(--line);
+    padding-top: 6pt;
+  }
+  .cover { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .cover::after { display: none; }
+  h1 { font-size: 30pt; margin: 0 0 10pt; letter-spacing: -0.5px; }
+  h2 {
+    font-size: 19pt; margin: 0 0 14pt; padding-bottom: 8pt;
+    border-bottom: 3px solid var(--accent); letter-spacing: -0.3px;
+  }
+  h2 .num { color: var(--accent); font-weight: 800; margin-right: 8px; }
+  h3 { font-size: 13pt; margin: 16pt 0 8pt; }
+  p { margin: 6pt 0; }
+  ul, ol { margin: 6pt 0; padding-left: 18pt; }
+  li { margin: 4pt 0; }
+  table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 10.5pt; }
+  th {
+    background: #f0f4fa; text-align: left; padding: 6pt 9pt;
+    border: 1px solid var(--line); font-weight: 700;
+  }
+  td { padding: 6pt 9pt; border: 1px solid var(--line); vertical-align: top; }
+  code, pre {
+    font-family: Consolas, "Cascadia Code", monospace;
+    background: var(--code-bg); border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  code { padding: 1pt 4pt; font-size: 9.5pt; }
+  pre { padding: 10pt 12pt; overflow: hidden; white-space: pre-wrap; font-size: 9.5pt; line-height: 1.5; }
+  .sub { color: var(--muted); font-size: 13pt; margin-bottom: 22pt; }
+  .kicker {
+    display: inline-block; font-size: 9pt; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent); background: var(--chip);
+    padding: 4pt 10pt; border-radius: 999px; margin-bottom: 18pt;
+  }
+  .stats { display: flex; flex-wrap: wrap; gap: 10pt; margin: 14pt 0; }
+  .stat {
+    flex: 1 1 120pt; min-width: 120pt; text-align: center;
+    border: 1px solid var(--line); border-radius: 10pt; padding: 14pt 8pt;
+    background: #fbfcfe;
+  }
+  .stat b { display: block; font-size: 22pt; color: var(--accent); letter-spacing: -1px; }
+  .stat span { font-size: 8.5pt; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .flow { display: flex; flex-wrap: wrap; gap: 6pt; align-items: center; margin: 14pt 0; }
+  .fnode {
+    border: 1.5px solid var(--accent); border-radius: 8pt; padding: 8pt 10pt;
+    font-size: 9pt; font-weight: 600; min-width: 86pt; text-align: center;
+  }
+  .fnode small { display: block; font-weight: 400; color: var(--muted); margin-top: 2pt; }
+  .fnode.g { border-color: var(--accent-3); }
+  .fnode.r { border-color: var(--accent-2); }
+  .fnode.a { border-color: var(--accent-4); }
+  .fnode.s { border-color: #38bdf8; }
+  .fnode.p { border-color: var(--accent-5); }
+  .arrow { color: var(--muted); font-size: 13pt; font-weight: 700; }
+  .callout {
+    border-left: 4px solid var(--accent); background: var(--chip);
+    padding: 8pt 12pt; margin: 10pt 0; border-radius: 0 6pt 6pt 0; font-size: 10pt;
+  }
+  .callout.ok { border-color: var(--accent-2); background: #ecfdf5; }
+  .callout.warn { border-color: var(--accent-4); background: #fff7e8; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
+  .card {
+    border: 1px solid var(--line); border-radius: 10pt; padding: 14pt 16pt;
+    background: #fbfcfe; break-inside: avoid;
+  }
+  .card h3 { margin-top: 0; }
+  .pill {
+    display: inline-block; font-size: 8pt; font-weight: 700; padding: 2pt 8pt;
+    border-radius: 999px; background: var(--chip); color: var(--accent);
+    margin-right: 4pt;
+  }
+  .pill.ok { background: #ecfdf5; color: #047857; }
+  .pill.warn { background: #fff7e8; color: #b45309; }
+  .toc { column-count: 2; column-gap: 30pt; font-size: 11pt; }
+  .toc li { break-inside: avoid; margin: 5pt 0; }
+  .toc .pg { float: right; color: var(--muted); }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6pt; justify-content: center; margin: 16pt 0; }
+  .badge {
+    border: 1px solid var(--line); border-radius: 999px; padding: 4pt 12pt;
+    font-size: 9pt; font-weight: 600; background: #fbfcfe;
+  }
+  .badge b { color: var(--accent); }
+  .tree { font-family: Consolas, monospace; font-size: 9.5pt; line-height: 1.55; background: var(--code-bg);
+    border: 1px solid var(--line); border-radius: 8pt; padding: 12pt 14pt; white-space: pre; overflow: hidden; }
+  .foot-note { color: var(--muted); font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <div class="kicker" style="margin: 0 auto;">Master Presentation Deck · PDF Edition</div>
+  <h1>🧪 LLM Excellence Lab</h1>
+  <p class="sub" style="max-width: 520pt; margin: 0 auto 18pt;">
+    238 LLM apps &amp; agents · 15 categories · automated demo suite · pinned MCP environment ·
+    Gemini-compatible LLM layer — everything needed to take a fresh machine to running agents, end to end.
+  </p>
+  <div class="badge-row">
+    <div class="badge"><b>238</b> apps</div>
+    <div class="badge"><b>15</b> categories</div>
+    <div class="badge"><b>8</b> MCP apps</div>
+    <div class="badge"><b>7/7</b> demos</div>
+    <div class="badge"><b>41</b> tests</div>
+    <div class="badge"><b>3</b> CI jobs</div>
+    <div class="badge">Apache-2.0</div>
+  </div>
+  <div class="flow" style="justify-content: center; max-width: 620pt; margin: 20pt auto 0;">
+    <div class="fnode">SETUP</div><span class="arrow">→</span>
+    <div class="fnode">ORGANIZE</div><span class="arrow">→</span>
+    <div class="fnode g">ENVIRONMENT</div><span class="arrow">→</span>
+    <div class="fnode g">KEYS</div><span class="arrow">→</span>
+    <div class="fnode r">DEMO → TEST</div><span class="arrow">→</span>
+    <div class="fnode r">MCP SUITE</div><span class="arrow">→</span>
+    <div class="fnode a">VERIFY</div><span class="arrow">→</span>
+    <div class="fnode s">PUSH</div>
+  </div>
+  <p class="foot-note" style="margin-top: 26pt;">Vikas79-gif · llm-excellence-lab · 2026-12-07</p>
+</section>
+
+<!-- ============ TOC ============ -->
+<section class="page">
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li>Executive Summary <span class="pg">3</span></li>
+    <li>What's Inside — 15 Categories <span class="pg">4</span></li>
+    <li>Repository Layout <span class="pg">5</span></li>
+    <li>The 9-Stage Workflow <span class="pg">6</span></li>
+    <li>Architecture — Environments <span class="pg">7</span></li>
+    <li>Architecture — The MCP Suite <span class="pg">8</span></li>
+    <li>Architecture — The LLM Layer (Gemini/OpenAI) <span class="pg">9</span></li>
+    <li>Deep Dive — How MCP Works Internally <span class="pg">10</span></li>
+    <li>Deep Dive — Agent Loops &amp; Multi-Agent Internals <span class="pg">11</span></li>
+    <li>Deep Dive — Demo Suite Mechanics <span class="pg">12</span></li>
+    <li>Deep Dive — Agent Skills Registry <span class="pg">13</span></li>
+    <li>Deep Dive — RAG Pipeline Internals <span class="pg">14</span></li>
+    <li>Deep Dive — CI Pipeline Internals <span class="pg">15</span></li>
+    <li>Setup Procedure <span class="pg">16</span></li>
+    <li>Run Procedure <span class="pg">17</span></li>
+    <li>Testing &amp; Verification <span class="pg">18</span></li>
+    <li>Deployment — CI/CD + Server <span class="pg">19</span></li>
+    <li>Key Protocol &amp; Security <span class="pg">20</span></li>
+    <li>Troubleshooting <span class="pg">21</span></li>
+    <li>Future Scope <span class="pg">22</span></li>
+    <li>Expected Q&amp;A (interview-ready) <span class="pg">23</span></li>
+  </ol>
+</section>
+
+<!-- ============ 1 EXEC SUMMARY ============ -->
+<section class="page">
+  <h2><span class="num">1</span> Executive Summary</h2>
+  <p>
+    The LLM Excellence Lab is a single, fully-runnable repository that organizes a collection of
+    <b>238 LLM apps and agents</b> into <b>15 categories</b>, and wraps that collection in everything a
+    fresh machine needs: a scripted <b>7-module demo suite</b> (no keys required), a <b>pinned
+    virtualenv</b> (<code>.venv-mcp</code>) that locks the exact framework versions the 8 flagship MCP
+    apps need, a <b>Gemini-compatible LLM layer</b> (any OpenAI-compatible provider, zero code changes),
+    a secret-free <b>3-job CI pipeline</b>, and a <b>server deployment procedure</b> with systemd unit.
+  </p>
+  <div class="stats">
+    <div class="stat"><b>2,050</b><span>tracked files</span></div>
+    <div class="stat"><b>238</b><span>apps indexed</span></div>
+    <div class="stat"><b>7</b><span>demo modules</span></div>
+    <div class="stat"><b>8</b><span>MCP apps</span></div>
+    <div class="stat"><b>41</b><span>passing tests</span></div>
+    <div class="stat"><b>3</b><span>CI jobs</span></div>
+  </div>
+  <div class="callout ok">
+    <b>One-command proof chain:</b> <code>run_all_demos.py</code> (7/7) →
+    <code>pytest mcp_ai_agents</code> (41) → <code>mcp_run_all_venv.py</code> (8/8 HTTP 200) →
+    <code>git push</code> (CI re-proves all three on a clean machine).
+  </div>
+</section>
+
+<!-- ============ 2 CATEGORIES ============ -->
+<section class="page">
+  <h2><span class="num">2</span> What's Inside — 15 Categories</h2>
+  <table>
+    <tr><th>Category</th><th>Apps</th><th>Where it lives</th></tr>
+    <tr><td>🤝 Multi-agent Teams</td><td>55</td><td><code>advanced_ai_agents/multi_agent_apps/</code></td></tr>
+    <tr><td>🎓 Framework Crash Courses</td><td>48</td><td><code>ai_agent_framework_crash_course/</code></td></tr>
+    <tr><td>🔎 RAG</td><td>27</td><td><code>rag_tutorials/</code></td></tr>
+    <tr><td>🚀 Advanced AI Agents</td><td>25</td><td><code>advanced_ai_agents/single_agent_apps/</code> + game agents</td></tr>
+    <tr><td>🌱 Starter AI Agents</td><td>17</td><td><code>starter_ai_agents/</code></td></tr>
+    <tr><td>🎨 Generative UI &amp; Frontends</td><td>13</td><td><code>generative_ui_agents/</code></td></tr>
+    <tr><td>🧰 Standalone Apps &amp; Tools</td><td>12</td><td><code>advanced_llm_apps/</code></td></tr>
+    <tr><td>🛠️ Agent Skills</td><td>9</td><td><code>agent_skills/</code> (+ registry, lint, evals)</td></tr>
+    <tr><td>🔌 MCP AI Agents</td><td>8</td><td><code>mcp_ai_agents/</code> — the flagship suite</td></tr>
+    <tr><td>💬 Chat with X</td><td>7</td><td><code>advanced_llm_apps/chat_with_X_tutorials/</code></td></tr>
+    <tr><td>🧠 LLM Apps with Memory</td><td>7</td><td><code>advanced_llm_apps/llm_apps_with_memory_tutorials/</code></td></tr>
+    <tr><td>🎙️ Voice AI Agents</td><td>4</td><td><code>voice_ai_agents/</code></td></tr>
+    <tr><td>⏰ Always-on Agents</td><td>2</td><td><code>always_on_agents/</code></td></tr>
+    <tr><td>🎯 LLM Fine-tuning</td><td>2</td><td><code>advanced_llm_apps/llm_finetuning_tutorials/</code></td></tr>
+    <tr><td>⚡ LLM Optimization</td><td>2</td><td><code>advanced_llm_apps/llm_optimization_tools/</code></td></tr>
+  </table>
+  <p>
+    Every app is machine-indexed in <code>app_index.json</b></code> (name, category, entry file,
+    requirements flag, description) and browsable interactively with <code>navigator.py</code>.
+    The root README's Full App Catalog lists all 238, each linked to its source, and regenerates
+    idempotently via <code>generate_readme_catalog.py</code>.
+  </p>
+</section>
+
+<!-- ============ 3 LAYOUT ============ -->
+<section class="page">
+  <h2><span class="num">3</span> Repository Layout</h2>
+  <div class="tree">llm-excellence-lab/
+├── 15 category folders …          agent_skills/ · starter_ai_agents/ · advanced_ai_agents/
+│                                  advanced_llm_apps/ · rag_tutorials/ · voice_ai_agents/
+│                                  mcp_ai_agents/ · always_on_agents/ · generative_ui_agents/
+│                                  ai_agent_framework_crash_course/
+├── app_index.json + APP_REGISTRY.md   machine index + human registry (238 apps)
+├── navigator.py                     interactive CLI browser for any app
+├── demo_*.py + run_all_demos.py     7-module automated demo suite (all 15 categories)
+├── mcp_run_all_venv.py              launcher + health-check for the 8 MCP apps
+├── MCP_RUN_GUIDE.md                 per-app run guide incl. Gemini recipe
+├── .env.example                     key-less template (OpenAI or Gemini)
+├── .venv-mcp/                       pinned env (git-ignored, recreated locally)
+├── .github/workflows/lab-ci.yml     3-job secret-free CI pipeline
+├── CONTRIBUTING.md + SECURITY.md    contribution + security protocol
+└── docs/showcase/ + docs/presentation/   gallery &amp; this deck</div>
+  <table>
+    <tr><th>Layer</th><th>What it does</th><th>Key files</th></tr>
+    <tr><td><b>Organization</b></td><td>238 apps in 15 categories, indexed &amp; linked</td><td><code>app_index.json</code>, <code>APP_REGISTRY.md</code></td></tr>
+    <tr><td><b>Demonstration</b></td><td>Proves every category works, no keys needed</td><td><code>run_all_demos.py</code> + 7 demo modules</td></tr>
+    <tr><td><b>Flagship apps</b></td><td>8 live MCP agent UIs (Streamlit)</td><td><code>mcp_ai_agents/</code></td></tr>
+    <tr><td><b>Environment</b></td><td>Exact framework versions, isolated</td><td><code>.venv-mcp</code>, pinned pip recipe</td></tr>
+    <tr><td><b>LLM layer</b></td><td>Provider-agnostic OpenAI wire protocol</td><td><code>OPENAI_BASE_URL</code>/<code>OPENAI_MODEL</code> env layer</td></tr>
+    <tr><td><b>Verification</b></td><td>Tests + CI prove it on a clean machine</td><td><code>pytest</code>, <code>lab-ci.yml</code></td></tr>
+  </table>
+</section>
+
+<!-- ============ 4 WORKFLOW ============ -->
+<section class="page">
+  <h2><span class="num">4</span> The 9-Stage Workflow</h2>
+  <p>The whole lab is one repeatable loop. Each stage has a command and a pass condition:</p>
+  <div class="flow">
+    <div class="fnode">1 · SETUP<small>clone + prereqs</small></div><span class="arrow">→</span>
+    <div class="fnode">2 · ORGANIZE<small>238 apps / 15 cats</small></div><span class="arrow">→</span>
+    <div class="fnode g">3 · ENVIRONMENT<small>global + .venv-mcp</small></div>
+  </div>
+  <div class="flow">
+    <div class="fnode g">4 · KEYS (.env)<small>Gemini or OpenAI</small></div><span class="arrow">→</span>
+    <div class="fnode r">5 · DEMOS<small>7/7 SUCCESS</small></div><span class="arrow">→</span>
+    <div class="fnode r">6 · TESTS<small>41 pass</small></div><span class="arrow">→</span>
+    <div class="fnode r">7 · MCP SUITE<small>8/8 HTTP 200</small></div>
+  </div>
+  <div class="flow">
+    <div class="fnode a">8 · VERIFY<small>health + live query</small></div><span class="arrow">→</span>
+    <div class="fnode s">9 · PUSH<small>CI re-runs 5–7</small></div><span class="arrow">↺</span>
+    <div class="fnode p" style="min-width:200pt;">Gemini branch: <code style="background:none;border:none;padding:0;">OPENAI_BASE_URL</code> + <code style="background:none;border:none;padding:0;">OPENAI_MODEL</code> off any stage</div>
+  </div>
+  <table>
+    <tr><th>#</th><th>Stage</th><th>Command</th><th>Pass condition</th></tr>
+    <tr><td>1</td><td>Setup</td><td><code>git clone</code> + Python 3.10+ / Node 18+</td><td>prereqs on PATH</td></tr>
+    <tr><td>2</td><td>Organize</td><td>(done — shipped)</td><td><code>app_index.json</code> = 238 entries</td></tr>
+    <tr><td>3</td><td>Environment</td><td><code>python -m venv .venv-mcp</code> + pinned install</td><td>agno 2.9.0, mcp 1.x in venv</td></tr>
+    <tr><td>4</td><td>Keys</td><td><code>copy .env.example .env</code>, edit</td><td>key set locally, never committed</td></tr>
+    <tr><td>5</td><td>Demos</td><td><code>python run_all_demos.py</code></td><td>7/7 SUCCESS, exit 0</td></tr>
+    <tr><td>6</td><td>Tests</td><td><code>.venv-mcp</code> pytest <code>mcp_ai_agents</code></td><td>36 + 5 subtests</td></tr>
+    <tr><td>7</td><td>MCP suite</td><td><code>python mcp_run_all_venv.py --keep</code></td><td>8/8 apps serving on 8501–8508</td></tr>
+    <tr><td>8</td><td>Verify</td><td>HTTP 200 per port + one live query</td><td>model answer returned</td></tr>
+    <tr><td>9</td><td>Push</td><td><code>git add · commit · push</code></td><td>CI 3 jobs green</td></tr>
+  </table>
+</section>
+
+<!-- ============ 5 ARCH: ENVIRONMENTS ============ -->
+<section class="page">
+  <h2><span class="num">5</span> Architecture — Environments</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Global Python (3.10–3.14 tested)</h3>
+      <p>Runs the <b>demo suite</b>: stdlib + mock fallbacks, no pins required.
+      <code>run_all_demos.py</code> works on a bare interpreter — that's the design:
+      demos prove the <i>patterns</i>, not the vendor SDKs.</p>
+    </div>
+    <div class="card">
+      <h3>.venv-mcp (pinned venv)</h3>
+      <p>Runs the <b>8 MCP apps</b>. Pinned because the apps target
+      <code>agno==2.9.0</code> (which still has <code>MultiMCPTools</code>) and
+      <code>mcp&gt;=1.28.1,&lt;2</code>; the global env can drift to agno 3.x / mcp 2.x
+      and silently break imports. The venv is git-ignored — recreated in ~2 min from the recipe.</p>
+    </div>
+    <div class="card">
+      <h3>Node 18+ / npx</h3>
+      <p>MCP servers that are npx executables (GitHub MCP server via Docker,
+      filesystem/server-* style) launch through <code>npx</code>; first run primes the cache.</p>
+    </div>
+    <div class="card">
+      <h3>Docker</h3>
+      <p>Only the <b>GitHub MCP agent</b> needs it (runs <code>ghcr.io/github/github-mcp-server</code>).
+      All other apps boot without Docker.</p>
+    </div>
+  </div>
+  <div class="callout">
+    <b>Why two environments?</b> Determinism. The demo layer is intentionally
+    version-agnostic; the MCP layer is intentionally version-locked. The split is the
+    architecture, not a workaround.
+  </div>
+</section>
+
+<!-- ============ 6 ARCH: MCP SUITE ============ -->
+<section class="page">
+  <h2><span class="num">6</span> Architecture — The MCP Suite (8 apps)</h2>
+  <table>
+    <tr><th>Port</th><th>App</th><th>Framework</th><th>MCP servers</th><th>Extra key</th></tr>
+    <tr><td>8501</td><td>GitHub MCP Agent</td><td>agno <code>Agent + MCPTools</code></td><td>GitHub (Docker)</td><td><code>GITHUB_TOKEN</code></td></tr>
+    <tr><td>8502</td><td>Multi MCP Agent</td><td>agno <code>MultiMCPTools</code></td><td>GitHub + Perplexity + Calendar + Gmail</td><td>—</td></tr>
+    <tr><td>8503</td><td>Dependency Upgrade Advisor</td><td>strands-agents <code>OpenAIModel</code></td><td>Context7 + DeepWiki (public)</td><td>—</td></tr>
+    <tr><td>8504</td><td>Notion MCP Agent</td><td>agno <code>Agent + MCPTools</code></td><td>Notion (npx)</td><td><code>NOTION_API_KEY</code></td></tr>
+    <tr><td>8505</td><td>OpenAI Remote MCP Bridge</td><td>raw OpenAI SDK function-calling</td><td>Context7 (remote, Streamable HTTP)</td><td>—</td></tr>
+    <tr><td>8506</td><td>Multi MCP Agent Router</td><td>Anthropic SDK (hardwired)</td><td>per-domain sub-agents</td><td><code>ANTHROPIC_API_KEY</code></td></tr>
+    <tr><td>8507</td><td>AI Travel Planner Team</td><td>agno multi-agent team</td><td>Airbnb + Google Maps + Search</td><td><code>GOOGLE_MAPS_API_KEY</code></td></tr>
+    <tr><td>8508</td><td>Browser MCP Agent</td><td>mcp-agent <code>OpenAIAugmentedLLM</code></td><td>Browser via Playwright MCP</td><td>—</td></tr>
+  </table>
+  <p>
+    Each app is a <b>Streamlit UI</b> over an agent: sidebar inputs (key, model, tools) mirror
+    the <code>.env</code> variables — typed values win. The launcher
+    <code>mcp_run_all_venv.py</code> starts all 8 inside <code>.venv-mcp</code>, polls each
+    port for <b>HTTP 200</b>, and prints an 8/8 summary; <code>--keep</code> stays up for use.
+    No app can crash the others — each is an independent process with its own log
+    (<code>_mcp_&lt;port&gt;.log</code>).
+  </p>
+</section>
+
+<!-- ============ 7 ARCH: LLM LAYER ============ -->
+<section class="page">
+  <h2><span class="num">7</span> Architecture — The LLM Layer (Gemini / OpenAI / Ollama)</h2>
+  <p>
+    Six of the eight apps call models through the <b>OpenAI wire protocol</b>
+    (agno <code>OpenAIChat</code>, strands <code>OpenAIModel</code>, raw
+    <code>AsyncOpenAI</code>). That means the provider is switched with <b>three env vars, zero code changes</b>:
+  </p>
+  <pre>OPENAI_API_KEY   = &lt;key&gt;                 # OpenAI sk-… / Gemini AIza… / Ollama anything
+OPENAI_BASE_URL  = https://generativelanguage.googleapis.com/v1beta/openai/   # Gemini
+OPENAI_MODEL     = gemini-2.5-flash</pre>
+  <table>
+    <tr><th>Provider</th><th>OPENAI_BASE_URL</th><th>OPENAI_MODEL</th><th>Key</th></tr>
+    <tr><td>OpenAI (default)</td><td><i>leave unset</i></td><td><i>leave unset</i></td><td><code>sk-…</code></td></tr>
+    <tr><td><b>Gemini</b></td><td><code>…/v1beta/openai/</code></td><td><code>gemini-2.5-flash</code></td><td><code>AIza…</code></td></tr>
+    <tr><td>Ollama (local)</td><td><code>http://localhost:11434/v1</code></td><td><code>llama3.2</code></td><td>any non-empty</td></tr>
+  </table>
+  <div class="callout ok">
+    Behavior is identical when <code>OPENAI_BASE_URL</code> is unset (defaults preserved).
+    The 8th app (browser) reads the same pair from <code>mcp_agent.config.yaml</code>;
+    the router app is the one Anthropic-locked app (listed in Future Scope).
+  </div>
+</section>
+
+<!-- ============ 8 DEEP: MCP INTERNALS ============ -->
+<section class="page">
+  <h2><span class="num">8</span> Deep Dive — How MCP Works Internally</h2>
+  <p>
+    Model Context Protocol = a standard <b>JSON-RPC 2.0</b> protocol that lets one app expose
+    capabilities of many external servers to an LLM as uniform "tools". Inside this lab, every MCP
+    conversation follows the same 6-step life cycle:
+  </p>
+  <div class="flow">
+    <div class="fnode">① spawn<small>npx / docker / python server</small></div><span class="arrow">→</span>
+    <div class="fnode">② initialize<small>protocolVersion + capabilities</small></div><span class="arrow">→</span>
+    <div class="fnode">③ tools/list<small>schema → agent tool registry</small></div><span class="arrow">→</span>
+    <div class="fnode r">④ model picks tool<small>emits JSON tool_call</small></div><span class="arrow">→</span>
+    <div class="fnode a">⑤ server executes<small>tool_result back to context</small></div><span class="arrow">→</span>
+    <div class="fnode s">⑥ loop<small>until plain answer</small></div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Transports used here</h3>
+      <ul>
+        <li><b>stdio</b> — local servers: Perplexity, Calendar, Gmail, Notion (npx), DeepWiki, Context7 CLI</li>
+        <li><b>Docker</b> — GitHub MCP server (ghcr.io image), so the agent can call GitHub APIs</li>
+        <li><b>Streamable HTTP</b> — remote bridge: Context7 <code>mcp.context7.com/mcp</code>, no process to manage</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>What each framework does with the protocol</h3>
+      <ul>
+        <li><b>agno</b> <code>MCPTools</code>/<code>MultiMCPTools</code>: boots servers, registers all tools on the <code>Agent</code></li>
+        <li><b>strands</b>: tool objects registered on <code>OpenAIModel</code>; the loop is framework-managed</li>
+        <li><b>mcp-agent</b> <code>OpenAIAugmentedLLM</code>: "augments" OpenAI calls with MCP tool schemas automatically</li>
+        <li><b>raw OpenAI SDK</b> (bridge app): hand-rolled tool loop over a remote HTTP server</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    <b>Why pin <code>mcp&gt;=1.28.1,&lt;2</code>?</b> agno 2.9.0's <code>MultiMCPTools</code> targets the
+    1.x client API (transport + session objects). mcp 2.x reworked those — the pinned venv is what makes
+    "import and go" deterministic across machines and CI.
+  </div>
+</section>
+
+<!-- ============ 9 DEEP: AGENT LOOPS ============ -->
+<section class="page">
+  <h2><span class="num">9</span> Deep Dive — Agent Loops &amp; Multi-Agent Internals</h2>
+  <h3>The core loop (ReAct) every single-agent app runs</h3>
+  <pre>for turn in 1..MAX_TURNS:
+    reply = model(prompt + context + tool_schemas)      # LLM call
+    if reply.has_tool_calls:
+        results = [execute_server_call(tc) for tc in tool_calls]   # MCP / API
+        context += results                                     # feed back
+    else:
+        return reply.text                                      # final answer</pre>
+  <div class="grid2">
+    <div class="card">
+      <h3>Sequential pipeline (DevPulse AI)</h3>
+      <p><code>Collector → RelevanceAgent → RiskAgent → SynthesisAgent</code>. Each agent is an LLM call with
+      a narrow role; outputs of one stage are the typed inputs of the next — no shared "brain", just a
+      data pipeline the UI renders stage-by-stage.</p>
+    </div>
+    <div class="card">
+      <h3>Team orchestration (Travel Planner)</h3>
+      <p>agno <b>team</b>: a lead agent delegates sub-tasks (flights, hotels, map, search) to
+      specialized member agents via the same MCP tools; results are merged before the final plan.
+      Contrast: <b>peer</b> agents debate vs <b>manager</b> agents dispatch.</p>
+    </div>
+    <div class="card">
+      <h3>UI wiring</h3>
+      <p>Streamlit re-runs the script on every interaction; agent + chat history live in
+      <code>st.session_state</code>; <code>st.status</code> widgets stream per-stage progress.
+      Keys typed in the sidebar are written to <code>os.environ</code> <b>before</b> the agent
+      object is constructed (frameworks read them at init time).</p>
+    </div>
+    <div class="card">
+      <h3>Where failures surface</h3>
+      <p>Server crash → <code>_mcp_&lt;port&gt;.log</code> + health-check 4xx · auth → 401 from the
+      API, surfaced in the UI · model loop runs past <code>max_iterations</code> → framework raises,
+      launcher keeps the other 7 apps unaffected (process isolation).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 DEEP: DEMO SUITE ============ -->
+<section class="page">
+  <h2><span class="num">10</span> Deep Dive — Demo Suite Mechanics (7 modules → 15 categories)</h2>
+  <table>
+    <tr><th>Module</th><th>Covered category</th><th>What it proves, key-free</th></tr>
+    <tr><td><code>demo_voice_agent.py</code></td><td>Voice AI (4)</td><td>STT→agent→TTS pipeline shape; mock transcripts; WAV synth</td></tr>
+    <tr><td><code>demo_rag_agent.py</code></td><td>RAG (27)</td><td>chunk→embed→retrieve→answer on deterministic sample docs</td></tr>
+    <tr><td><code>demo_generative_ui.py</code></td><td>Generative UI (13)</td><td>LLM→HTML emission; writes a preview file instead of opening a browser</td></tr>
+    <tr><td><code>demo_mcp_agent.py</code></td><td>MCP (8)</td><td>tool-call JSON round-trip against a mock MCP boundary</td></tr>
+    <tr><td><code>demo_agent_skills.py</code></td><td>Agent Skills (9)</td><td>skill discovery + registry read; mock "agent" picks a skill, runs its eval</td></tr>
+    <tr><td><code>demo_memory_chat.py</code></td><td>Memory (7) + Chat with X (7)</td><td>conversation store get/put; PDF-text Q&amp;A on a canned document</td></tr>
+    <tr><td><code>demo_remaining_categories.py</code></td><td>the other 7 (Starter, Advanced, Always-on, Standalone, Optimization, Fine-tuning, Frameworks)</td><td>representative pattern per category, all heuristic/mock</td></tr>
+  </table>
+  <p><b>How <code>run_all_demos.py</code> works:</b> for each module it spawns
+  <code>subprocess.run([sys.executable, module], capture_output=True)</code> — same interpreter,
+  captured streams — then checks <code>returncode == 0</code>, prints the last 3 stdout lines on
+  success or the first 300 chars of stderr on failure, and exits 0 only if <b>all seven</b> pass.
+  The exit code is exactly what CI asserts on.</p>
+  <div class="callout">
+    Design rule: every external boundary (LLM, MCP server, API, browser) has a
+    <b>mock fallback</b> when no key is present — the demos verify <i>structure</i>, the MCP suite
+    + live query verify <i>behavior</i>.
+  </div>
+</section>
+
+<!-- ============ 11 DEEP: SKILLS + RAG ============ -->
+<section class="page">
+  <h2><span class="num">11</span> Deep Dive — Agent Skills &amp; RAG Internals</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Agent Skills registry (9 skills)</h3>
+      <p>Each skill = a <code>SKILL.md</code> (instructions + <code>source:</code> frontmatter) and an
+      eval script. <code>registry.json</code> is the machine index (name → source → install URL);
+      <code>registry_lint.py</code> + its pytest test (7/7) enforce: valid JSON, every install URL
+      points at <code>github.com/Vikas79-gif/llm-excellence-lab</code>, every entry has a description.
+      An agent "uses a skill" by reading its markdown and following it — no code dependency, which is
+      why skills install in one <code>git clone</code>.</p>
+    </div>
+    <div class="card">
+      <h3>RAG pipeline (Chat with PDF &amp; friends)</h3>
+      <pre>document → chunk (overlap windows)
+        → embed each chunk (model or hash-fallback in demo)
+        → vector store (FAISS / in-memory)
+        → query: top-k cosine similarity
+        → k chunks stuffed into prompt + question
+        → LLM answers, citing chunk ids</pre>
+      <p>Accuracy levers: chunk size/overlap, retrieval k, reranking. The demo module
+      replaces embeddings with deterministic hashes so the whole loop runs offline.</p>
+    </div>
+    <div class="card">
+      <h3>Memory apps (7)</h3>
+      <p>Two flavors: <b>sliding-window</b> (last-N messages, cheap) and <b>vector memory</b>
+      (embed past turns, retrieve relevant ones each step). Some ship with SQLite stores — hence
+      <code>*.db</code> in <code>.gitignore</code>.</p>
+    </div>
+    <div class="card">
+      <h3>Generative UI (13)</h3>
+      <p>Model is prompted to emit <b>self-contained HTML</b>; a sandbox renderer shows it.
+      The demo writes <code>gen_ui_preview.html</code> instead of opening a browser — same prompt,
+      deterministic output check.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12 DEEP: CI INTERNALS ============ -->
+<section class="page">
+  <h2><span class="num">12</span> Deep Dive — CI Pipeline Internals</h2>
+  <table>
+    <tr><th>Job</th><th>Runs on</th><th>Steps (internals)</th><th>Asserts</th></tr>
+    <tr>
+      <td><b>① demo-suite</b></td><td>ubuntu, plain Python</td>
+      <td>checkout → setup-python → <code>python run_all_demos.py</code>. No pip installs: the demo modules only need stdlib + mock fallbacks.</td>
+      <td>exit code 0 (7/7 modules)</td>
+    </tr>
+    <tr>
+      <td><b>② mcp-tests</b></td><td>ubuntu, venv</td>
+      <td>create venv → pip install the <b>exact pinned set</b> (agno==2.9.0, mcp&lt;2, strands-agents, mcp-agent, streamlit…) → <code>pytest mcp_ai_agents agent_skills/test_registry_lint.py</code></td>
+      <td>41 tests + registry lint 7/7</td>
+    </tr>
+    <tr>
+      <td><b>③ launch-check</b></td><td>ubuntu, venv</td>
+      <td>same venv → <code>python mcp_run_all_venv.py</code> headless → launcher boots all 8 Streamlit apps, polls each port until HTTP 200, tears down; no key needed because app boot is key-free (keys only needed at query time).</td>
+      <td>8/8 ports serving</td>
+    </tr>
+  </table>
+  <div class="callout">
+    <b>Why no secrets on CI:</b> LLM calls are mocked in tests; apps boot without keys; the
+    demo modules are key-free by design. An optional 4th job adds <code>OPENAI_API_KEY</code>
+    (or the Gemini pair) from repo secrets and runs one live query — keys never enter code or logs.
+  </div>
+  <p>
+    <b>Launcher internals (<code>mcp_run_all_venv.py</code>):</b> resolves its own
+    <code>.venv-mcp</code> interpreter → for each of the 8 apps, <code>subprocess.Popen</code>
+    <code>python -m streamlit run &lt;app&gt; --server.port &lt;8501+&gt; --server.headless true</code>
+    with stdout to <code>_mcp_&lt;port&gt;.log</code> → polls <code>urllib</code> GET per port with
+    backoff → prints the 8/8 matrix → on normal exit, kills all children (or keeps them with
+    <code>--keep</code>). One app failing never blocks the others — the matrix reports per-app.
+  </p>
+</section>
+
+<!-- ============ 13 SETUP ============ -->
+<section class="page">
+  <h2><span class="num">13</span> Setup Procedure (fresh machine → ready)</h2>
+  <h3>Step 1 — Prerequisites</h3>
+  <p>Python 3.10+ · Node.js 18+ · Docker (only for the GitHub MCP agent) · ~2 GB disk.</p>
+  <h3>Step 2 — Global env + pinned MCP venv</h3>
+  <pre>pip install streamlit openai anthropic pydantic pytest
+python -m venv .venv-mcp
+.\.venv-mcp\Scripts\pip install "streamlit&gt;=1.28" "agno==2.9.0" "mcp&gt;=1.28.1,&lt;2" \
+  openai python-dotenv sqlalchemy "mcp-agent&gt;=0.0.14" icalendar anthropic pydantic \
+  "strands-agents[openai]" google-search-results</pre>
+  <h3>Step 3 — Keys</h3>
+  <pre>copy .env.example .env        # then edit
+# OpenAI:   OPENAI_API_KEY=sk-…
+# Gemini:   OPENAI_API_KEY=AIza… + OPENAI_BASE_URL + OPENAI_MODEL   (all three, together)
+# Optional: GITHUB_TOKEN · NOTION_API_KEY · GOOGLE_MAPS_API_KEY</pre>
+  <div class="callout warn"><b>Protocol:</b> <code>.env</code> is git-ignored and never committed.
+  <code>.env.example</code> (key-less) is committed. Verify: <code>git check-ignore .env</code>.</div>
+</section>
+
+<!-- ============ 14 RUN ============ -->
+<section class="page">
+  <h2><span class="num">14</span> Run Procedure</h2>
+  <table>
+    <tr><th>What</th><th>Command</th><th>Expect</th></tr>
+    <tr><td>All 15 category demos</td><td><code>python run_all_demos.py</code></td><td>7/7 SUCCESS (no keys)</td></tr>
+    <tr><td>Browse any app</td><td><code>python navigator.py</code></td><td>interactive catalog</td></tr>
+    <tr><td>Generative UI preview</td><td><code>python demo_generative_ui.py</code></td><td>HTML preview file</td></tr>
+    <tr><td>All 8 MCP apps</td><td><code>python mcp_run_all_venv.py --keep</code></td><td>8/8 serving, ports 8501–8508</td></tr>
+    <tr><td>One app only</td><td><code>.venv-mcp\Scripts\python -m streamlit run mcp_ai_agents\github_mcp_agent\github_agent.py</code></td><td>Streamlit UI</td></tr>
+    <tr><td>Query</td><td>open <code>http://127.0.0.1:8501</code></td><td>agent answer via MCP tools</td></tr>
+  </table>
+  <div class="callout">
+    <b>How a query flows (GitHub app example):</b> user types in Streamlit → agno
+    <code>Agent</code> with <code>MCPTools</code> → MCP server (Docker GitHub server) exposes
+    <code>list_repos</code>/<code>search</code> as tools → model (Gemini via
+    <code>OPENAI_BASE_URL</code>) decides tool calls → results streamed back to the UI.
+    Same pattern, different tools, across all 8 apps.
+  </div>
+</section>
+
+<!-- ============ 18 TESTING ============ -->
+<section class="page">
+  <h2><span class="num">18</span> Testing &amp; Verification</h2>
+  <table>
+    <tr><th>Suite</th><th>Covers</th><th>Keys?</th><th>Result</th></tr>
+    <tr><td><code>run_all_demos.py</code></td><td>every one of the 15 categories, scripted</td><td>none</td><td>7/7</td></tr>
+    <tr><td><code>pytest mcp_ai_agents</code></td><td>agent wiring, tool schemas, mock LLM/MCP boundaries</td><td>none (mocks)</td><td>36 + 5 subtests</td></tr>
+    <tr><td><code>pytest test_demos.py</code></td><td>demo-suite unit checks</td><td>none</td><td>pass</td></tr>
+    <tr><td>Launcher health check</td><td>all 8 Streamlit apps boot &amp; answer HTTP 200</td><td>none</td><td>8/8</td></tr>
+    <tr><td>Live query (manual)</td><td>one real answer per app</td><td>yes</td><td>model response</td></tr>
+  </table>
+  <div class="callout ok">
+    Design principle: <b>everything that can be proven without spending a key is proven without one.</b>
+    LLM calls sit behind mocks in tests; live calls are an optional extra stage.
+  </div>
+</section>
+
+<!-- ============ 19 DEPLOYMENT ============ -->
+<section class="page">
+  <h2><span class="num">19</span> Deployment — CI/CD + Server</h2>
+  <h3>11a · GitHub Actions (<code>.github/workflows/lab-ci.yml</code>) — 3 secret-free jobs on push/PR</h3>
+  <div class="flow">
+    <div class="fnode a">push / PR</div><span class="arrow">→</span>
+    <div class="fnode r">① demo-suite<br>7/7 demos</div><span class="arrow">→</span>
+    <div class="fnode">② mcp-tests<br>41 tests, pinned deps</div><span class="arrow">→</span>
+    <div class="fnode p">③ launch-check<br>8 apps → HTTP 200</div>
+  </div>
+  <p>
+    Optional live stage: add <code>OPENAI_API_KEY</code> (or the Gemini pair) as a
+    <b>repo secret</b> and inject it into a job's <code>env:</code> block — keys never touch code or logs.
+  </p>
+  <h3>11b · Server deploy (Linux)</h3>
+  <pre>git clone &lt;repo&gt; &amp;&amp; python -m venv .venv-mcp &amp;&amp; .venv-mcp/bin/pip install &lt;pinned recipe&gt;
+cp .env.example .env &amp;&amp; $EDITOR .env            # keys stay on the server, chmod 600
+python mcp_run_all_venv.py --keep                # all 8 up on 8501–8508</pre>
+  <table>
+    <tr><th>Concern</th><th>Solution</th></tr>
+    <tr><td>Keep alive / auto-restart</td><td><code>llm-lab</code> systemd unit (<code>Restart=always</code>), <code>systemctl enable --now</code></td></tr>
+    <tr><td>Exposure</td><td>dev: <code>ngrok http 8501</code> · prod: nginx/caddy reverse proxy + TLS in front of 127.0.0.1:8501–8508</td></tr>
+    <tr><td>Docker MCP server</td><td>GitHub app requires Docker on the host</td></tr>
+  </table>
+</section>
+
+<!-- ============ 20 KEY PROTOCOL ============ -->
+<section class="page">
+  <h2><span class="num">20</span> Key Protocol &amp; Security</h2>
+  <table>
+    <tr><th>✅ Do</th><th>❌ Don't</th></tr>
+    <tr><td>Keep all MCP work inside <code>.venv-mcp</code></td><td>Run MCP apps from the global env (version drift)</td></tr>
+    <tr><td>Put keys in <code>.env</code> (git-ignored) or sidebar fields</td><td>Commit <code>.env</code>, or any <code>sk-</code>/<code>AIza</code>/<code>ghp_</code> string</td></tr>
+    <tr><td>Set <code>OPENAI_BASE_URL</code> <b>and</b> <code>OPENAI_MODEL</code> together for Gemini</td><td>Set only one (endpoint + model must agree)</td></tr>
+    <tr><td>Recreate <code>.venv-mcp</code> after a fresh clone</td><td>Commit <code>.venv-mcp/</code>, <code>__pycache__</code>, <code>*.db</code>, logs</td></tr>
+    <tr><td>Run demos in non-interactive shells</td><td>Expect interactive prompts in CI (demos auto-fall-back)</td></tr>
+  </table>
+  <table>
+    <tr><th>Environment</th><th>Where keys live</th><th>Why</th></tr>
+    <tr><td>Developer machine</td><td><code>.env</code> or Streamlit sidebar</td><td>convenience, per-user</td></tr>
+    <tr><td>CI</td><td>GitHub <b>repo secrets</b> → <code>env:</code> block</td><td>never in code/logs</td></tr>
+    <tr><td>Server</td><td><code>.env</code> in app dir, perms <code>600</code></td><td>loader picks it up automatically</td></tr>
+  </table>
+</section>
+
+<!-- ============ 21 TROUBLESHOOTING ============ -->
+<section class="page">
+  <h2><span class="num">21</span> Troubleshooting (top 8)</h2>
+  <table>
+    <tr><th>Symptom</th><th>Cause → Fix</th></tr>
+    <tr><td><code>ImportError: MultiMCPTools</code></td><td>Global Python has agno 3.x → run from <code>.venv-mcp</code> (pinned 2.9.0)</td></tr>
+    <tr><td>Query returns 401</td><td>Key missing/stale → put it in <code>.env</code> <b>and restart the launcher</b> (loads at startup)</td></tr>
+    <tr><td><code>WinError 32</code> after install</td><td>Background pip still writing → kill it, re-run</td></tr>
+    <tr><td><code>npx</code> server fails</td><td>No Node 18+ / slow first download → prime: <code>npx -y @modelcontextprotocol/server-github</code></td></tr>
+    <tr><td>GitHub agent: "token missing"</td><td>Docker not running → start Docker Desktop (GitHub MCP server runs in it)</td></tr>
+    <tr><td>Port 8502 in use</td><td><code>Stop-Process -Id (Get-NetTCPConnection -LocalPort 8502).OwningProcess</code></td></tr>
+    <tr><td>Demo stalls at prompt</td><td>Bare terminal → press Enter; via <code>run_all_demos.py</code> it's captured automatically</td></tr>
+    <tr><td>Gemini 404 / model error</td><td><code>OPENAI_MODEL</code> mismatch → use <code>gemini-2.5-flash</code></td></tr>
+  </table>
+</section>
+
+<!-- ============ 22 FUTURE SCOPE ============ -->
+<section class="page">
+  <h2><span class="num">22</span> Future Scope (roadmap)</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="pill">near-term</span></h3>
+      <ul>
+        <li>Live-LLM CI job (4th, key from repo secrets)</li>
+        <li>Un-hardwire the router app (Anthropic → env layer)</li>
+        <li>8-app UI screenshot gallery in <code>docs/showcase/</code></li>
+        <li><code>.env</code> preflight check in the launcher</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="pill ok">mid-term</span></h3>
+      <ul>
+        <li>Containerize: Dockerfile + compose for all 8 apps</li>
+        <li>Second-provider CI (Ollama/Anthropic) to prove provider-agnosticism</li>
+        <li>Per-app one-click install from <code>app_index.json</code></li>
+        <li>Observability: one trace panel for tool calls (OTel/LangSmith)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="pill warn">long-term</span></h3>
+      <ul>
+        <li>Unified gateway: one front door routing to all 8 agents</li>
+        <li>Agent-to-agent composition (planner delegates via MCP)</li>
+        <li>Benchmark &amp; regression dashboard per <code>main</code> push</li>
+        <li>Self-healing <code>doctor.py</code> — the troubleshooting table as a runnable check</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Contribution loop</h3>
+      <p>Issue (label <code>roadmap</code>) → PR against <code>main</code> →
+      CI's 3 jobs re-verify the whole lab on every merge.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 23 QA ============ -->
+<section class="page">
+  <h2><span class="num">23</span> Expected Q&amp;A — interview-ready</h2>
+  <table>
+    <tr><th>Question</th><th>Answer (30 s)</th></tr>
+    <tr><td>What is this repo, in one line?</td><td>A 238-app, 15-category LLM agent collection with a scripted demo suite, a pinned MCP env, and a provider-agnostic LLM layer — clone → run → verify → deploy.</td></tr>
+    <tr><td>Why a dedicated <code>.venv-mcp</code>?</td><td>The MCP apps need agno 2.9.0 + mcp 1.x; global Python drifts to agno 3.x (which dropped <code>MultiMCPTools</code>). Pinning in a venv makes versions deterministic and leaves the demo suite dependency-free.</td></tr>
+    <tr><td>How does Gemini work with OpenAI-style code?</td><td>Google exposes an OpenAI-compatible endpoint; the apps read <code>OPENAI_BASE_URL</code>/<code>OPENAI_MODEL</code>/<code>OPENAI_API_KEY</code>, so switching provider is three env vars — zero code changes.</td></tr>
+    <tr><td>What does MCP add?</td><td>A standard tool-calling protocol: the agent gets external capabilities (GitHub, Notion, Maps, browser) as callable tools; the 8 apps each wire a different tool set behind the same UI pattern.</td></tr>
+    <tr><td>How do you know it works?</td><td>A 3-stage proof chain: 7/7 scripted demos, 41 unit tests, 8/8 HTTP-200 launch check — re-run by CI on every push, all secret-free.</td></tr>
+    <tr><td>How are secrets handled?</td><td><code>.env</code> is git-ignored locally, repo secrets in CI, file-perms 600 on servers; nothing key-like ever enters the git history.</td></tr>
+    <tr><td>How would you scale it?</td><td>Per the roadmap: containerize the suite, unify behind one gateway, add live-LLM CI and a regression dashboard.</td></tr>
+    <tr><td>What's the biggest risk?</td><td>Version drift — mitigated by the pinned venv and CI re-verifying exact versions on every push.</td></tr>
+  </table>
+  <div class="callout ok">
+    <b>Tell the story in this order:</b> problem (fragmented apps) → organization (238/15) →
+    architecture (two-env split, LLM layer, MCP) → proof (demos/tests/CI) → deployment (systemd, proxy, secrets) → roadmap.
+  </div>
+</section>
+
+</body>
+</html>
