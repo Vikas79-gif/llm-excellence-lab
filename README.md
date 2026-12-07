@@ -315,14 +315,6 @@ python mcp_run_all_venv.py                            # 8/8 UP, HTTP 200
 
 *(Windows: replace `.venv-mcp/bin/` with `.\.venv-mcp\Scripts\`.)*
 
----
-
-## 📄 Provenance
-
-Base app collection: [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps)
-(see its `LICENSE`). This lab adds: category organization, the demo suite, `.venv-mcp` pinning,
-the Gemini-compatible `OPENAI_BASE_URL` layer, `.env` protocol, and this documentation.
-
 <!-- CATALOG:BEGIN — do not edit between these lines; regenerate with generate_readme_catalog.py -->
 
 ## 🔗 Full App Catalog — every app, linked
