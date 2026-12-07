@@ -6,7 +6,7 @@ demo suite, a pinned MCP environment, a Gemini-compatible LLM layer, and everyth
 from a fresh machine to running agents end-to-end.
 
 ```
-CLONE → ORGANIZE (15 categories) → SETUP ENV → CONFIGURE KEYS (.env) → RUN DEMOS → TEST → LAUNCH MCP SUITE → VERIFY
+SETUP → ORGANIZE (15 categories) → ENVIRONMENT → CONFIGURE KEYS (.env) → RUN DEMOS → TEST → LAUNCH MCP SUITE → VERIFY → PUSH
 ```
 
 ---
@@ -15,7 +15,7 @@ CLONE → ORGANIZE (15 categories) → SETUP ENV → CONFIGURE KEYS (.env) → R
 
 ```mermaid
 flowchart TD
-    A["1 · CLONE<br/>git clone this repo"] --> B["2 · ORGANIZE<br/>238 apps in 15 category folders<br/>app_index.json + APP_REGISTRY.md"]
+    A["1 · SETUP<br/>clone the repo + install prerequisites"] --> B["2 · ORGANIZE<br/>238 apps in 15 category folders<br/>app_index.json + APP_REGISTRY.md"]
     B --> C["3 · ENVIRONMENT<br/>Global Python 3.x<br/>.venv-mcp pinned venv<br/>Node + npx · Docker"]
     C --> D["4 · KEYS (.env)<br/>OPENAI_API_KEY or Gemini<br/>+ optional tool-service keys"]
     D --> E["5 · DEMO SUITE<br/>python run_all_demos.py<br/>7 scripted demos, 15 categories"]
