@@ -14,7 +14,7 @@ kept; the rest is flagged.
 ## Install
 
 ```bash
-npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/scope-creep-detector
+npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/scope-creep-detector
 ```
 
 ## Run

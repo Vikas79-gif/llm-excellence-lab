@@ -2,10 +2,11 @@
 
 # 🧪 LLM Excellence Lab
 
-A fully organized, runnable collection of **238 LLM apps & agents** across **15 categories**, built on
-[Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) — plus an automated
-demo suite, a pinned MCP environment, and a Gemini-compatible LLM layer that carries a fresh machine
-from clone to running agents end-to-end.
+A fully organized, runnable collection of **238 LLM apps & agents** across **15 categories** — plus an
+automated demo suite, a pinned MCP environment, and a Gemini-compatible LLM layer that carries a fresh
+machine from clone to running agents end-to-end.
+
+> Apache-2.0 · built on the original awesome-llm-apps collection
 
 <br>
 

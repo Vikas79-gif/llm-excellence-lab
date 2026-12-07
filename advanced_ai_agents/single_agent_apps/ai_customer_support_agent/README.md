@@ -16,7 +16,7 @@ This Streamlit app implements an AI-powered customer support agent for synthetic
 
 1. Clone the GitHub repository
 ```bash
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd advanced_ai_agents/single_agent_apps/ai_customer_support_agent
 ```
 

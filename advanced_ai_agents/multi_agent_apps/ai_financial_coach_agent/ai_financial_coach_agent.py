@@ -949,8 +949,8 @@ def main():
         ### Need Help?
         
         For support or questions:
-        - Check the [documentation](https://github.com/Shubhamsaboo/awesome-llm-apps)
-        - Report issues on [GitHub](https://github.com/Shubhamsaboo/awesome-llm-apps/issues)
+        - Check the [documentation](https://github.com/Vikas79-gif/llm-excellence-lab)
+        - Report issues on [GitHub](https://github.com/Vikas79-gif/llm-excellence-lab/issues)
         """)
 
 if __name__ == "__main__":

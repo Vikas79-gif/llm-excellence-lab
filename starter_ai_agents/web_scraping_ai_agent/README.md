@@ -29,7 +29,7 @@ Use the open-source ScrapeGraphAI library that runs on your local machine.
 
 1. **Clone the repository**
 ```bash
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd awesome-llm-apps/starter_ai_agents/web_scraping_ai_agent
 ```
 

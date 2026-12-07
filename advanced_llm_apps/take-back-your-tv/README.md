@@ -23,7 +23,7 @@ There's no app to install and no API key.
 ## How to use it
 
 ```sh
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd awesome-llm-apps/advanced_llm_apps/take-back-your-tv
 ```
 

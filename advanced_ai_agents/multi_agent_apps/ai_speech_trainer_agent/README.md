@@ -81,7 +81,7 @@ Built with Streamlit, the UI includes:
 ## Setup Instructions
 ### 1. Clone the repo
 ```sh
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd awesome-llm-apps/advanced_ai_agents/multi_agent_apps/ai_speech_trainer_agent
 ```
 

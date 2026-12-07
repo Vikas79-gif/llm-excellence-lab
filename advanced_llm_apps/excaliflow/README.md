@@ -18,7 +18,7 @@ Requires **Node.js 18+**.
 Works with any client that supports the [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) (`ui://`) spec — including **Claude**, **ChatGPT**, **Antigravity**, **VS Code**, and others.
 
 ```sh
-git clone --depth 1 https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone --depth 1 https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd awesome-llm-apps/advanced_llm_apps/excaliflow/mcp-app
 npm install
 npm run print-config
@@ -54,7 +54,7 @@ Merge the `"excaliflow"` entry into your client's existing `"mcpServers"` config
 No `npm install` required:
 
 ```sh
-git clone --depth 1 https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone --depth 1 https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd awesome-llm-apps/advanced_llm_apps/excaliflow
 npm start
 ```

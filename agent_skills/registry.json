@@ -9,9 +9,9 @@
       "metadata": {
         "author": "Shubham Saboo",
         "version": "1.0.0",
-        "source": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+        "source": "https://github.com/Vikas79-gif/llm-excellence-lab"
       },
-      "install": "npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/advisor-orchestrator-worker",
+      "install": "npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/advisor-orchestrator-worker",
       "evals_dir": "agent_skills/evals/advisor-orchestrator-worker"
     },
     {
@@ -22,9 +22,9 @@
       "metadata": {
         "author": "Matt Van Horn",
         "version": "1.0.0",
-        "source": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+        "source": "https://github.com/Vikas79-gif/llm-excellence-lab"
       },
-      "install": "npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/commit-archaeologist",
+      "install": "npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/commit-archaeologist",
       "evals_dir": "agent_skills/evals/commit-archaeologist"
     },
     {
@@ -35,9 +35,9 @@
       "metadata": {
         "author": "Matt Van Horn",
         "version": "1.0.0",
-        "source": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+        "source": "https://github.com/Vikas79-gif/llm-excellence-lab"
       },
-      "install": "npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/dependency-doctor",
+      "install": "npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/dependency-doctor",
       "evals_dir": "agent_skills/evals/dependency-doctor"
     },
     {
@@ -48,9 +48,9 @@
       "metadata": {
         "author": "Shubham Saboo",
         "version": "1.0.0",
-        "source": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+        "source": "https://github.com/Vikas79-gif/llm-excellence-lab"
       },
-      "install": "npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/first-reader",
+      "install": "npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/first-reader",
       "evals_dir": "agent_skills/evals/first-reader"
     },
     {
@@ -61,9 +61,9 @@
       "metadata": {
         "author": "Shubham Saboo",
         "version": "1.0.0",
-        "source": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+        "source": "https://github.com/Vikas79-gif/llm-excellence-lab"
       },
-      "install": "npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard",
+      "install": "npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/project-graveyard",
       "evals_dir": "agent_skills/evals/project-graveyard"
     },
     {
@@ -74,9 +74,9 @@
       "metadata": {
         "author": "Matt Van Horn",
         "version": "1.0.0",
-        "source": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+        "source": "https://github.com/Vikas79-gif/llm-excellence-lab"
       },
-      "install": "npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/scope-creep-detector",
+      "install": "npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/scope-creep-detector",
       "evals_dir": "agent_skills/evals/scope-creep-detector"
     },
     {
@@ -87,9 +87,9 @@
       "metadata": {
         "author": "Shubham Saboo",
         "version": "1.3.0",
-        "source": "https://github.com/Shubhamsaboo/awesome-llm-apps"
+        "source": "https://github.com/Vikas79-gif/llm-excellence-lab"
       },
-      "install": "npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/thinking-out-loud",
+      "install": "npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/thinking-out-loud",
       "evals_dir": "agent_skills/evals/thinking-out-loud"
     }
   ]

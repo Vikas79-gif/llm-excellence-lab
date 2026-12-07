@@ -22,7 +22,7 @@ The offline core supports `requirements.txt`, PEP 621 or Poetry
 ## Install
 
 ```bash
-npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/dependency-doctor
+npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/dependency-doctor
 ```
 
 Then ask your agent: `check my requirements.txt for dependency problems`.

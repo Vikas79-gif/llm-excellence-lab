@@ -26,7 +26,7 @@ The backend calls `jev-latest` through the [TypeSafe API](https://docs.typesafe.
 Requires **Node.js 22+**, npm, a **TypeSafe API key** with access to Jev, and a **Gemini API key** with access to `gemini-3.5-flash-lite`.
 
 ```sh
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd awesome-llm-apps/advanced_llm_apps/ripple
 cp .env.example .env
 ```

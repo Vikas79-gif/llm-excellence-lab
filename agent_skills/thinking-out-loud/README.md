@@ -11,7 +11,7 @@ https://github.com/user-attachments/assets/6f272cf5-8ad9-4d9d-a5bd-538076487b47
 ## Install
 
 ```bash
-npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/thinking-out-loud
+npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/thinking-out-loud
 ```
 
 The [skills CLI](https://skills.sh) installs the folder for compatible
@@ -63,5 +63,5 @@ thinking-out-loud/
 `-- references/echo-format.md
 ```
 
-Part of [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps).
+Part of [awesome-llm-apps](https://github.com/Vikas79-gif/llm-excellence-lab).
 Apache-2.0. Last verified: July 2026.

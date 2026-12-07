@@ -71,7 +71,7 @@ ollama pull llama3.2
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd rag_tutorials/deepseek_local_rag_agent
 ```
 

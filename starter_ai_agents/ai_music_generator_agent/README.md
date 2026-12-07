@@ -22,7 +22,7 @@ This is a Streamlit-based application that allows users to generate music using 
 ### Installation
 1. Clone this repository:
    ```bash
-   git clone https://github.com/Shubhamsaboo/awesome-llm-apps
+   git clone https://github.com/Vikas79-gif/llm-excellence-lab
    cd starter_ai_agents/ai_music_generator_agent
    ```
 

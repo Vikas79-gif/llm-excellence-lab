@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   author: "Shubham Saboo"
   version: "1.0.0"
-  source: "https://github.com/Shubhamsaboo/awesome-llm-apps"
+  source: "https://github.com/Vikas79-gif/llm-excellence-lab"
 compatibility: Python 3 stdlib only, offline, no dependencies. feed.py runs a loopback http server on 127.0.0.1 during a read so reader subagents receive the draft one passage at a time; nothing leaves the machine and there is no external network access.
 ---
 

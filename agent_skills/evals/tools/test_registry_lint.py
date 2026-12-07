@@ -110,7 +110,7 @@ class RegistryLintTest(unittest.TestCase):
         self.assertEqual(alpha["path"], "agent_skills/alpha")
         self.assertEqual(
             alpha["install"],
-            "npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/"
+            "npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/"
             "tree/main/agent_skills/alpha",
         )
         self.assertEqual(alpha["evals_dir"], "agent_skills/evals/alpha")

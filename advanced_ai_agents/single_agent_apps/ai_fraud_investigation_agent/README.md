@@ -18,7 +18,7 @@ An AI-powered autonomous fraud investigation agent that cross-references childca
 1. Clone the GitHub repository
 
 ```bash
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent
 ```
 

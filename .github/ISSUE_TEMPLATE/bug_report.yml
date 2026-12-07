@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting an issue! For security vulnerabilities, please use [GitHub Security Advisories](https://github.com/Shubhamsaboo/awesome-llm-apps/security/advisories/new) instead of a public issue.
+        Thanks for reporting an issue! For security vulnerabilities, please use [GitHub Security Advisories](https://github.com/Vikas79-gif/llm-excellence-lab/security/advisories/new) instead of a public issue.
 
   - type: input
     id: path

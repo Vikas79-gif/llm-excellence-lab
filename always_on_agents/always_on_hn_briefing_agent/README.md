@@ -35,7 +35,7 @@ The app can run as an interactive ADK agent or as a scheduled backend service. U
 ## Installation
 
 ```bash
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd awesome-llm-apps/always_on_agents/always_on_hn_briefing_agent
 pip install -r requirements.txt
 export GOOGLE_API_KEY="your_gemini_api_key"

@@ -33,7 +33,7 @@ REGISTRY_REL = posixpath.join("agent_skills", "registry.json")
 SKILLS_README_REL = posixpath.join("agent_skills", "README.md")
 ROOT_README_REL = "README.md"
 INSTALL_FMT = (
-    "npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/"
+    "npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/"
     "tree/main/agent_skills/%s"
 )
 ROOT_SECTION_RE = re.compile(r"^#{1,6}\s+.*Agent Skills\b")

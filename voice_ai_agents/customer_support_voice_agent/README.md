@@ -29,7 +29,7 @@ An OpenAI SDK powered customer support agent application that delivers voice-pow
 1. **Setup Environment**
    ```bash
    # Clone the repository
-   git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+   git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
    cd awesome-llm-apps/voice_ai_agents/customer_support_voice_agent
    
    # Install dependencies

@@ -37,7 +37,7 @@ The source modules use the Python standard library for manifest parsing, GitHub 
 ## Installation
 
 ```bash
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd awesome-llm-apps/always_on_agents/release_radar_agent
 pip install -r requirements.txt
 export GOOGLE_API_KEY="your_gemini_api_key"

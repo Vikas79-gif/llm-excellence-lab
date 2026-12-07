@@ -34,7 +34,7 @@ More coming, released one at a time.
 One command, any agent. The [skills CLI](https://skills.sh) detects what you have installed (Claude Code, Codex, Cursor, Copilot, Antigravity, OpenClaw, Hermes, and other coding agents) and puts the skill in the right place:
 
 ```bash
-npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/<skill>
+npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/<skill>
 ```
 
 A machine-readable listing of every installable skill lives in [`registry.json`](registry.json).

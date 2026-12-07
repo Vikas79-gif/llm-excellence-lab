@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Please review [`CONTRIBUTING.md`](https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/CONTRIBUTING.md) before submitting. New additions should use current env-configurable models, clean packaging (`pyproject.toml` + `uv` preferred), and deterministic offline tests or evals.
+        Please review [`CONTRIBUTING.md`](https://github.com/Vikas79-gif/llm-excellence-lab/blob/main/CONTRIBUTING.md) before submitting. New additions should use current env-configurable models, clean packaging (`pyproject.toml` + `uv` preferred), and deterministic offline tests or evals.
 
   - type: dropdown
     id: kind

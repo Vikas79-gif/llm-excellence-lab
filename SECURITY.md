@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability in any app, agent skill, or workflow in `awesome-llm-apps`, **please do not open a public GitHub issue.**
 
-Instead, report it privately via [GitHub Security Advisories](https://github.com/Shubhamsaboo/awesome-llm-apps/security/advisories/new) with:
+Instead, report it privately via [GitHub Security Advisories](https://github.com/Vikas79-gif/llm-excellence-lab/security/advisories/new) with:
 
 - The affected directory or file path(s)
 - A clear description of the vulnerability and potential impact

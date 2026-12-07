@@ -11,7 +11,7 @@ license: Apache-2.0
 metadata:
   author: "Shubham Saboo"
   version: "1.0.0"
-  source: "https://github.com/Shubhamsaboo/awesome-llm-apps"
+  source: "https://github.com/Vikas79-gif/llm-excellence-lab"
 compatibility: >-
   Makes network calls: workers via the Antigravity CLI (agy), falling back to
   the Gemini API (GEMINI_API_KEY or GOOGLE_API_KEY); advisor via the claude

@@ -34,7 +34,7 @@ An advanced AI research agent built using the Agno Agent framework, Together AI'
 
    ```bash
    # Clone the repository
-   git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+   git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
    cd awesome-llm-apps/advanced_ai_agents/multi_agent_apps/ai_domain_deep_research_agent
 
    # Install dependencies

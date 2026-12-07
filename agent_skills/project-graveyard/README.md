@@ -39,7 +39,7 @@ It also separates the **finished** (deployed, pushed, documented; done, not aban
 ## Install (10 seconds)
 
 ```bash
-npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard
+npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/project-graveyard
 ```
 
 The [skills CLI](https://skills.sh) installs it into whatever agents you have (Claude Code, Codex, Cursor, Copilot, Antigravity, and others); or copy this folder into your agent's skills dir. Then: *"run the graveyard on ~/dev and ~/projects"*.
@@ -72,4 +72,4 @@ project-graveyard/                  # ← this is all that gets copied
 └── references/causes-of-death.md   # the taxonomy: signals, confidence, resurrection strategy per cause
 ```
 
-Part of [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) · Apache-2.0 · Last verified: July 2026
+Part of [awesome-llm-apps](https://github.com/Vikas79-gif/llm-excellence-lab) · Apache-2.0 · Last verified: July 2026

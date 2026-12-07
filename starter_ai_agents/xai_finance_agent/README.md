@@ -14,7 +14,7 @@ This application creates a financial analysis agent powered by xAI's Grok model,
 
 1. Clone the GitHub repository
 ```bash
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd awesome-llm-apps/starter_ai_agents/xai_finance_agent
 ```
 

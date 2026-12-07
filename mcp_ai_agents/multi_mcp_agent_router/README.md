@@ -38,7 +38,7 @@ User Query
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+   git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
    cd mcp_ai_agents/multi_mcp_agent_forge
    ```
 

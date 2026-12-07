@@ -16,7 +16,7 @@ The AI Startup Trend Analysis Agent is tool for budding entrepreneurs that gener
 ### How to Get Started
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git 
+   git clone https://github.com/Vikas79-gif/llm-excellence-lab.git 
    cd awesome-llm-apps/starter_ai_agents/ai_startup_trend_analysis_agent
    ```
 

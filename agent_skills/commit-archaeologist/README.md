@@ -14,7 +14,7 @@ The agent turns that evidence into a readable history and a change-risk note.
 ## Install
 
 ```bash
-npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/commit-archaeologist
+npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/commit-archaeologist
 ```
 
 The [skills CLI](https://skills.sh) installs the folder for compatible coding
@@ -70,5 +70,5 @@ commit-archaeologist/
 `-- references/reading-git-history.md
 ```
 
-Part of [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps).
+Part of [awesome-llm-apps](https://github.com/Vikas79-gif/llm-excellence-lab).
 Apache-2.0. Last verified: July 2026.

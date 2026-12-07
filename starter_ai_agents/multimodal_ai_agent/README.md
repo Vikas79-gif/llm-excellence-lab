@@ -15,7 +15,7 @@ A Streamlit application that combines video analysis and web search capabilities
 1. Clone the GitHub repository
 
 ```bash
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd starter_ai_agents/multimodal_ai_agent
 ```
 2. Install the required dependencies:

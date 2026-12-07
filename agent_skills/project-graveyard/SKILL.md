@@ -13,7 +13,7 @@ license: Apache-2.0
 metadata:
   author: "Shubham Saboo"
   version: "1.0.0"
-  source: "https://github.com/Shubhamsaboo/awesome-llm-apps"
+  source: "https://github.com/Vikas79-gif/llm-excellence-lab"
 ---
 
 # Project Graveyard

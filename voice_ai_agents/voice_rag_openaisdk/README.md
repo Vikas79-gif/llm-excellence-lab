@@ -19,7 +19,7 @@ This script demonstrates how to build a voice-enabled Retrieval-Augmented Genera
 
 1. Clone the GitHub repository
 ```bash
-git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
 cd awesome-llm-apps/voice_ai_agents/voice_rag_openaisdk
 ```
 

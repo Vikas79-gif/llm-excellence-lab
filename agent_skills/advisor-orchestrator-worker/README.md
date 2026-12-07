@@ -27,7 +27,7 @@ Multi-model loops usually die from context leaks, silent partial failures, or ju
 ## Install
 
 ```bash
-npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/advisor-orchestrator-worker
+npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/advisor-orchestrator-worker
 ```
 
 Or copy this folder into your agent's skills dir (`~/.claude/skills/`, `~/.codex/skills/`, `~/.agents/skills/`).
@@ -55,4 +55,4 @@ advisor-orchestrator-worker/
 
 Evals live repo-side in `agent_skills/evals/advisor-orchestrator-worker/`; you install only what runs.
 
-Part of [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) · Apache-2.0 · Last verified: September 2026
+Part of [awesome-llm-apps](https://github.com/Vikas79-gif/llm-excellence-lab) · Apache-2.0 · Last verified: September 2026

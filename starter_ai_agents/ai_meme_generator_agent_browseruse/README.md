@@ -38,7 +38,7 @@ API keys required:
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+   git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
    cd starter_ai_agents/ai_meme_generator_agent_browseruse
    ```
 2. **Install the dependencies**:
@@ -61,7 +61,7 @@ You can also run this project using [uv](https://docs.astral.sh/uv/), a fast Pyt
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+   git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
    cd starter_ai_agents/ai_meme_generator_agent_browseruse
    ```
 2. **Install the dependencies** (this creates a `.venv` and installs everything from `pyproject.toml`/`uv.lock`):

@@ -9,7 +9,7 @@ https://github.com/user-attachments/assets/cf222598-39f1-4f37-9f64-505f87925fa7
 ## Install
 
 ```bash
-npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/first-reader
+npx skills add https://github.com/Vikas79-gif/llm-excellence-lab/tree/main/agent_skills/first-reader
 ```
 
 The [skills CLI](https://skills.sh) installs the folder for compatible
@@ -100,5 +100,5 @@ first-reader/
     `-- room_template.html
 ```
 
-Part of [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps).
+Part of [awesome-llm-apps](https://github.com/Vikas79-gif/llm-excellence-lab).
 Apache-2.0. Last verified: September 2026.

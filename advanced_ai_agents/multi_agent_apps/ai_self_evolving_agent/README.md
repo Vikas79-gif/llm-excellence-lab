@@ -19,7 +19,7 @@ in the browser"* and writes a ready-to-play `index.html`.
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
+   git clone https://github.com/Vikas79-gif/llm-excellence-lab.git
    cd awesome-llm-apps/advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent
    ```
 
