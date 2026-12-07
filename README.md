@@ -194,6 +194,100 @@ pytest test_demos.py -q                                        # demo-suite unit
 
 ---
 
+## 🚀 Deployment
+
+### 1. CI/CD pipeline (GitHub Actions — `lab-ci.yml`)
+
+This repo ships a lab-owned workflow that runs on every **push to `main`** and **PR**:
+
+```mermaid
+flowchart LR
+    P["push / PR"] --> J1["① demo-suite<br/>run_all_demos.py<br/>7/7 scripted demos"]
+    P --> J2["② mcp-tests<br/>pytest mcp_ai_agents<br/>pinned deps (agno 2.9.0, mcp 1.x)"]
+    P --> J3["③ launch-check<br/>mcp_run_all.py headless<br/>8 apps → HTTP 200 on 8501-8508"]
+```
+
+| Job | Proves | Secrets needed |
+|-----|--------|----------------|
+| `demo-suite` | All 15 category demos pass end-to-end on a clean machine | none |
+| `mcp-tests` | Full MCP test suite passes with pinned versions | none |
+| `launch-check` | All 8 Streamlit apps boot and serve HTTP 200 | none (Node for `npx` MCP servers) |
+
+All three jobs are **secret-free by design**: they verify the scaffolding deploys; LLM calls stay optional.
+To also exercise a live agent loop, add your key as a repo secret and extend a job:
+
+```yaml
+env:
+  OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}   # or the Gemini pair:
+  OPENAI_BASE_URL: "https://generativelanguage.googleapis.com/v1beta/openai/"
+  OPENAI_MODEL: "gemini-2.5-flash"
+```
+
+> Note: the repo also inherits upstream CI files (`.github/workflows/app-ci.yml` etc.) from
+> the source project — `lab-ci.yml` is the lab's own pipeline.
+
+### 2. Deploy the MCP suite to a server
+
+The 8 apps are standard Streamlit servers — any host with Python 3.10+ works.
+
+```bash
+# on the server
+git clone <repo-url> && cd awesome-llm-apps
+python -m venv .venv-mcp && .venv-mcp/bin/pip install \
+  "streamlit>=1.28" "agno==2.9.0" "mcp>=1.28.1,<2" openai python-dotenv sqlalchemy \
+  "mcp-agent>=0.0.14" icalendar anthropic pydantic "strands-agents[openai]" google-search-results
+cp .env.example .env && $EDITOR .env     # add keys — .env never enters git
+python mcp_run_all_venv.py --keep         # all 8 up on 8501-8508
+```
+
+**Keep it running + auto-restart (systemd unit):**
+
+```ini
+# /etc/systemd/system/llm-lab.service
+[Unit]
+Description=LLM Excellence Lab — MCP suite
+[Service]
+WorkingDirectory=/opt/awesome-llm-apps
+ExecStart=/opt/awesome-llm-apps/.venv-mcp/bin/python mcp_run_all_venv.py --keep
+Restart=always
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+sudo systemctl enable --now llm-lab
+```
+
+**Expose it:**
+- Dev: `ngrok http 8501` (or run the apps on one port and use `--server.port`)
+- Prod: put a reverse proxy (nginx/caddy) in front of `127.0.0.1:8501-8508` and enable TLS
+- The Docker MCP server for the GitHub agent needs Docker available on the host
+
+### 3. Keys in production (protocol)
+
+| Environment | Where keys live | Why |
+|-------------|-----------------|-----|
+| Developer machine | `.env` (git-ignored) or Streamlit sidebar | convenience, per-user |
+| CI (GitHub Actions) | **Repo secrets** → `env:` block in `lab-ci.yml` | never in code |
+| Server | `.env` in the app dir (file perms `600`) | `mcp_run_all_venv.py` loads it automatically |
+
+Rules:
+- `.env` is git-ignored at the repo root — verify with `git check-ignore .env`
+- Never paste keys into committed files, commit messages, or PR descriptions
+- Gemini: `OPENAI_API_KEY` + `OPENAI_BASE_URL` + `OPENAI_MODEL` **together** (all three)
+- The router app (`multi_mcp_agent_router`) additionally needs `ANTHROPIC_API_KEY` if live queries are expected
+
+### 4. Deployment checklist
+
+- [ ] `python run_all_demos.py` → 7/7 SUCCESS
+- [ ] `pytest mcp_ai_agents` → 36 + 5 subtests pass
+- [ ] `python mcp_run_all_venv.py` → 8/8 UP (HTTP 200)
+- [ ] `.env` created with provider keys; `git check-ignore .env` returns `.env`
+- [ ] `systemctl status llm-lab` → active (if using the unit above)
+- [ ] All 8 UIs reachable through the proxy; one live query per app returns a model answer
+
+---
+
 ## 📋 Protocol Summary (Do / Don't)
 
 | ✅ Do | ❌ Don't |
@@ -215,6 +309,8 @@ cp .env.example .env && $EDITOR .env                 # add your key (OpenAI or G
 python run_all_demos.py                               # 7/7 SUCCESS
 .venv-mcp/bin/python -m pytest mcp_ai_agents -q       # 36 + 5 subtests
 python mcp_run_all_venv.py                            # 8/8 UP, HTTP 200
+# deploy: push to main → .github/workflows/lab-ci.yml runs demo-suite + mcp-tests + launch-check
+#         server: systemd unit `llm-lab` (see Deployment §2) + reverse proxy for TLS
 ```
 
 *(Windows: replace `.venv-mcp/bin/` with `.\.venv-mcp\Scripts\`.)*

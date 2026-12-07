@@ -1,0 +1,61 @@
+# LLM Excellence Lab — continuous deployment pipeline.
+#
+# Runs on push to main and on every PR:
+#   1. demo-suite   : run_all_demos.py        (7/7 scripted category demos)
+#   2. mcp-tests    : pytest mcp_ai_agents    (pinned .venv-mcp equivalents)
+#   3. launch-check : mcp_run_all.py headless (8 Streamlit apps serve HTTP 200)
+#
+# No secrets required — LLM calls stay optional; the pipeline proves the
+# *scaffolding* deploys. Add OPENAI_API_KEY (or the Gemini pair) as a repo
+# secret to also exercise a live agent loop in a follow-up job.
+name: lab-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  demo-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest faiss-cpu
+      - run: python run_all_demos.py
+
+  mcp-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned MCP dependencies (mirror of .venv-mcp recipe)
+        run: |
+          pip install "streamlit>=1.28.0" "agno==2.9.0" "mcp>=1.28.1,<2" \
+            "openai" "python-dotenv" "sqlalchemy" "mcp-agent>=0.0.14" \
+            "icalendar" "anthropic" "pydantic" "strands-agents[openai]" \
+            "google-search-results" "pytest"
+      - run: python -m pytest mcp_ai_agents -q
+
+  launch-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install pinned MCP dependencies
+        run: |
+          pip install "streamlit>=1.28.0" "agno==2.9.0" "mcp>=1.28.1,<2" \
+            "openai" "python-dotenv" "sqlalchemy" "mcp-agent>=0.0.14" \
+            "icalendar" "anthropic" "pydantic" "strands-agents[openai]" \
+            "google-search-results"
+      - name: Launch all 8 MCP apps and verify HTTP 200 on 8501-8508
+        run: python mcp_run_all.py
