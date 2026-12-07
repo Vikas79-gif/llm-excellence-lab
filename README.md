@@ -9,6 +9,79 @@ from a fresh machine to running agents end-to-end.
 SETUP → ORGANIZE (15 categories) → ENVIRONMENT → CONFIGURE KEYS (.env) → RUN DEMOS → TEST → LAUNCH MCP SUITE → VERIFY → PUSH
 ```
 
+**In the numbers:** 2,050 tracked files · 238 apps · 15 categories · 7 demo modules · 8 MCP apps · 36+5 passing tests · 3 CI jobs · 10 showcase images
+
+### 📑 Contents
+
+**Start here:** Quick Start (60 seconds) → Workflow Diagram → Setup → Run → Deployment
+**Reference:** Repository Layout · Showcase · Protocol Summary (Do / Don't) · Environment Variable Reference · CI/Reproduction Script
+**Diagnose:** Troubleshooting & FAQ · Full App Catalog (all 238 apps, linked)
+
+---
+
+## 🧭 Quick Start (60 seconds)
+
+The fastest path from zero to a working agent:
+
+```powershell
+# 0. Prereqs: Python 3.10+ and Node 18+ (for npx MCP servers)
+git clone <repo-url> && cd awesome-llm-apps
+
+# 1. Pinned MCP environment (~2 min)
+python -m venv .venv-mcp
+.\.venv-mcp\Scripts\pip install "streamlit>=1.28" "agno==2.9.0" "mcp>=1.28.1,<2" openai python-dotenv sqlalchemy "mcp-agent>=0.0.14" icalendar anthropic pydantic "strands-agents[openai]" google-search-results
+
+# 2. Keys (Gemini example — OpenAI works too, just leave base_url unset)
+copy .env.example .env
+# edit .env:  OPENAI_API_KEY=AIza...  ·  OPENAI_BASE_URL=...openai/  ·  OPENAI_MODEL=gemini-2.5-flash
+
+# 3. Prove it: all 8 MCP apps boot and serve
+python mcp_run_all_venv.py          # expect "8/8 apps serving"
+
+# 4. Open one:  http://127.0.0.1:8501   (GitHub MCP Agent)
+```
+
+*(On Linux/macOS swap `.venv-mcp/Scripts/` for `.venv-mcp/bin/` and `copy` for `cp`.)*
+
+---
+
+## 🔑 Environment Variable Reference
+
+| Variable | Used by | Required? | Notes |
+|----------|---------|-----------|-------|
+| `OPENAI_API_KEY` | All 8 MCP apps (LLM brain) | ✅ | Works with OpenAI **or** Gemini keys |
+| `OPENAI_BASE_URL` | 6 patched apps + browser config | for Gemini | `https://generativelanguage.googleapis.com/v1beta/openai/` |
+| `OPENAI_MODEL` | Same, when `base_url` is set | for Gemini | e.g. `gemini-2.5-flash` |
+| `ANTHROPIC_API_KEY` | Router app only | for that app | Router is hardwired to Claude models |
+| `GITHUB_TOKEN` | GitHub + Multi MCP agents | for GitHub tools | repo-scope personal access token |
+| `NOTION_API_KEY` | Notion MCP agent | for that app | Internal integration token |
+| `GOOGLE_MAPS_API_KEY` | Travel planner | for that app | Only the maps step needs it |
+| `MCP_SERVER_URL` | Remote MCP bridge | optional | Defaults to the hosted Context7 server |
+
+Sidebar fields in each Streamlit UI mirror these — typed values win over `.env`.
+
+---
+
+## ❓ Troubleshooting & FAQ
+
+| Symptom | Cause → Fix |
+|---------|-------------|
+| `ImportError: cannot import name 'MultiMCPTools'` | Global Python has agno 3.x → run everything from `.venv-mcp` (pinned to agno 2.9.0) |
+| MCP app starts but query returns `Error: ...401...` | Missing/invalid LLM key → put it in `.env` **and** restart the launcher (it loads `.env` at startup) |
+| `WinError 32 / file in use` after a venv install | A background pip is still writing → `Stop-Process -Id <pip-pid>` and re-run the install |
+| `npx` server fails to start | No Node 18+ on PATH, or first-run download is slow → `npx -y @modelcontextprotocol/server-github` once manually to prime the cache |
+| GitHub MCP agent says token missing | Docker required (the agent runs `ghcr.io/github/github-mcp-server`) → install Docker Desktop and keep it running |
+| One port (e.g. 8502) already in use | Kill the stale process: `Stop-Process -Id (Get-NetTCPConnection -LocalPort 8502).OwningProcess` |
+| Demo suite stalls at a prompt | Demos are non-interactive-safe, but in a bare terminal press Enter at prompts (or run via `run_all_demos.py`, which captures output) |
+| Gemini 404 / model error | `OPENAI_MODEL` doesn't match a model on Google's endpoint → use `gemini-2.5-flash` (or list models at `ai.google.dev`) |
+
+**FAQ**
+
+- **Why two environments (global + `.venv-mcp`)?** — The demo suite needs only stdlib + optional mock fallbacks, so it runs anywhere. The MCP apps need exact agno 2.x / mcp 1.x versions; the pinned venv guarantees that regardless of your global Python.
+- **Can I use a local LLM (Ollama)?** — Yes, same mechanism: `OPENAI_BASE_URL=http://localhost:11434/v1`, `OPENAI_MODEL=llama3.2`, any non-empty `OPENAI_API_KEY`.
+- **Do I need a browser to use the MCP apps?** — No: they're headless-testable (health check is HTTP), but the UI is Streamlit, so queries are entered there.
+- **How do I add a new app to the catalog?** — Drop it in the right category folder, run `python index_apps.py`, then `python generate_readme_catalog.py`.
+
 ---
 
 ## 🗺️ Workflow Diagram
