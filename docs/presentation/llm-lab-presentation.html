@@ -176,14 +176,15 @@
     <li>Deep Dive — Demo Suite Mechanics <span class="pg">12</span></li>
     <li>Deep Dive — Agent Skills &amp; RAG Internals <span class="pg">13</span></li>
     <li>Deep Dive — CI &amp; Launcher Internals <span class="pg">14</span></li>
-    <li>Setup Procedure <span class="pg">15</span></li>
-    <li>Run Procedure <span class="pg">16</span></li>
-    <li>Testing &amp; Verification <span class="pg">17</span></li>
-    <li>Deployment — CI/CD + Server <span class="pg">18</span></li>
-    <li>Key Protocol &amp; Security <span class="pg">19</span></li>
-    <li>Troubleshooting <span class="pg">20</span></li>
-    <li>Future Scope <span class="pg">21</span></li>
-    <li>Expected Q&amp;A (interview-ready) <span class="pg">22</span></li>
+    <li>Step-by-Step — The Whole Procedure in 12 Steps <span class="pg">15</span></li>
+    <li>Setup Procedure <span class="pg">16</span></li>
+    <li>Run Procedure <span class="pg">17</span></li>
+    <li>Testing &amp; Verification <span class="pg">18</span></li>
+    <li>Deployment — CI/CD + Server <span class="pg">19</span></li>
+    <li>Key Protocol &amp; Security <span class="pg">20</span></li>
+    <li>Troubleshooting <span class="pg">21</span></li>
+    <li>Future Scope <span class="pg">22</span></li>
+    <li>Expected Q&amp;A (interview-ready) <span class="pg">23</span></li>
   </ol>
 </section>
 
@@ -570,9 +571,35 @@ OPENAI_MODEL     = gemini-2.5-flash</pre>
   </p>
 </section>
 
+<!-- ============ 12B STEPS ============ -->
+<section class="page">
+  <h2><span class="num">13</span> Step-by-Step — The Whole Procedure in 12 Steps</h2>
+  <p>Everything above, compressed into one executable procedure. Each step = one command + one check:</p>
+  <table>
+    <tr><th>Step</th><th>Do this</th><th>Command (Windows)</th><th>You're done when…</th></tr>
+    <tr><td><b>1</b></td><td>Clone the lab</td><td><code>git clone https://github.com/Vikas79-gif/llm-excellence-lab.git &amp;&amp; cd awesome-llm-apps</code></td><td>folder has 15 category dirs + <code>run_all_demos.py</code></td></tr>
+    <tr><td><b>2</b></td><td>Check prereqs</td><td><code>python --version</code> · <code>node --version</code> · <code>docker --version</code></td><td>Python ≥3.10, Node ≥18, Docker running</td></tr>
+    <tr><td><b>3</b></td><td>Create the pinned env</td><td><code>python -m venv .venv-mcp</code> + the pinned pip recipe (page 16)</td><td><code>.venv-mcp</code> has agno 2.9.0 + mcp 1.x</td></tr>
+    <tr><td><b>4</b></td><td>Add keys locally</td><td><code>copy .env.example .env</code>, fill in key (Gemini or OpenAI)</td><td><code>git check-ignore .env</code> prints the path</td></tr>
+    <tr><td><b>5</b></td><td>Prove the demos</td><td><code>python run_all_demos.py</code></td><td>7/7 <b>[SUCCESS]</b>, exit 0 — no keys needed</td></tr>
+    <tr><td><b>6</b></td><td>Run the test suites</td><td><code>.venv-mcp\Scripts\python -m pytest mcp_ai_agents agent_skills/test_registry_lint.py</code></td><td>41 tests + 7 lint checks pass</td></tr>
+    <tr><td><b>7</b></td><td>Boot the MCP suite</td><td><code>python mcp_run_all_venv.py --keep</code></td><td>"8/8 apps serving", logs <code>_mcp_8501…8508.log</code></td></tr>
+    <tr><td><b>8</b></td><td>Open an app</td><td>browser → <code>http://127.0.0.1:8501</code></td><td>Streamlit UI loads, sidebar inputs visible</td></tr>
+    <tr><td><b>9</b></td><td>Run one live query</td><td>type a question in the GitHub app</td><td>agent answers using MCP tool results (model call via <code>OPENAI_BASE_URL</code>)</td></tr>
+    <tr><td><b>10</b></td><td>Commit &amp; push</td><td><code>git add · git commit · git push</code></td><td>CI: 3 secret-free jobs green on <code>main</code></td></tr>
+    <tr><td><b>11</b></td><td>Deploy to a server</td><td>clone + venv + <code>.env</code> (chmod 600) + <code>mcp_run_all_venv.py --keep</code> under systemd</td><td>8 apps up on the box; nginx/ngrok fronts the ports</td></tr>
+    <tr><td><b>12</b></td><td>Repeat the loop</td><td>any change → re-run steps 5–7 → push</td><td>the same proof chain re-verifies; CI keeps it honest</td></tr>
+  </table>
+  <div class="callout ok">
+    <b>Memory hook:</b> steps 1–4 = <i>build</i>, 5–6 = <i>prove without spending</i>, 7–9 =
+    <i>run for real</i>, 10–12 = <i>ship &amp; keep it alive</i>. Say it in that order and every
+    detail falls into place.
+  </div>
+</section>
+
 <!-- ============ 13 SETUP ============ -->
 <section class="page">
-  <h2><span class="num">13</span> Setup Procedure (fresh machine → ready)</h2>
+  <h2><span class="num">14</span> Setup Procedure (fresh machine → ready)</h2>
   <h3>Step 1 — Prerequisites</h3>
   <p>Python 3.10+ · Node.js 18+ · Docker (only for the GitHub MCP agent) · ~2 GB disk.</p>
   <h3>Step 2 — Global env + pinned MCP venv</h3>
@@ -592,7 +619,7 @@ python -m venv .venv-mcp
 
 <!-- ============ 14 RUN ============ -->
 <section class="page">
-  <h2><span class="num">14</span> Run Procedure</h2>
+  <h2><span class="num">15</span> Run Procedure</h2>
   <table>
     <tr><th>What</th><th>Command</th><th>Expect</th></tr>
     <tr><td>All 15 category demos</td><td><code>python run_all_demos.py</code></td><td>7/7 SUCCESS (no keys)</td></tr>
@@ -613,7 +640,7 @@ python -m venv .venv-mcp
 
 <!-- ============ 17 TESTING ============ -->
 <section class="page">
-  <h2><span class="num">15</span> Testing &amp; Verification</h2>
+  <h2><span class="num">16</span> Testing &amp; Verification</h2>
   <table>
     <tr><th>Suite</th><th>Covers</th><th>Keys?</th><th>Result</th></tr>
     <tr><td><code>run_all_demos.py</code></td><td>every one of the 15 categories, scripted</td><td>none</td><td>7/7</td></tr>
@@ -630,7 +657,7 @@ python -m venv .venv-mcp
 
 <!-- ============ 18 DEPLOYMENT ============ -->
 <section class="page">
-  <h2><span class="num">16</span> Deployment — CI/CD + Server</h2>
+  <h2><span class="num">17</span> Deployment — CI/CD + Server</h2>
   <h3>11a · GitHub Actions (<code>.github/workflows/lab-ci.yml</code>) — 3 secret-free jobs on push/PR</h3>
   <div class="flow">
     <div class="fnode a">push / PR</div><span class="arrow">→</span>
@@ -656,7 +683,7 @@ python mcp_run_all_venv.py --keep                # all 8 up on 8501–8508</pre>
 
 <!-- ============ 19 KEY PROTOCOL ============ -->
 <section class="page">
-  <h2><span class="num">17</span> Key Protocol &amp; Security</h2>
+  <h2><span class="num">18</span> Key Protocol &amp; Security</h2>
   <table>
     <tr><th>✅ Do</th><th>❌ Don't</th></tr>
     <tr><td>Keep all MCP work inside <code>.venv-mcp</code></td><td>Run MCP apps from the global env (version drift)</td></tr>
@@ -675,7 +702,7 @@ python mcp_run_all_venv.py --keep                # all 8 up on 8501–8508</pre>
 
 <!-- ============ 20 TROUBLESHOOTING ============ -->
 <section class="page">
-  <h2><span class="num">18</span> Troubleshooting (top 8)</h2>
+  <h2><span class="num">19</span> Troubleshooting (top 8)</h2>
   <table>
     <tr><th>Symptom</th><th>Cause → Fix</th></tr>
     <tr><td><code>ImportError: MultiMCPTools</code></td><td>Global Python has agno 3.x → run from <code>.venv-mcp</code> (pinned 2.9.0)</td></tr>
@@ -691,7 +718,7 @@ python mcp_run_all_venv.py --keep                # all 8 up on 8501–8508</pre>
 
 <!-- ============ 21 FUTURE SCOPE ============ -->
 <section class="page">
-  <h2><span class="num">19</span> Future Scope (roadmap)</h2>
+  <h2><span class="num">20</span> Future Scope (roadmap)</h2>
   <div class="grid2">
     <div class="card">
       <h3><span class="pill">near-term</span></h3>
@@ -730,7 +757,7 @@ python mcp_run_all_venv.py --keep                # all 8 up on 8501–8508</pre>
 
 <!-- ============ 22 QA ============ -->
 <section class="page">
-  <h2><span class="num">20</span> Expected Q&amp;A — interview-ready</h2>
+  <h2><span class="num">21</span> Expected Q&amp;A — interview-ready</h2>
   <table>
     <tr><th>Question</th><th>Answer (30 s)</th></tr>
     <tr><td>What is this repo, in one line?</td><td>A 238-app, 15-category LLM agent collection with a scripted demo suite, a pinned MCP env, and a provider-agnostic LLM layer — clone → run → verify → deploy.</td></tr>
