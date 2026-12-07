@@ -56,4 +56,4 @@ Before opening your PR:
 | Vikas79-gif | Lab owner & primary contributor — organization, demo suite, pinned MCP env, Gemini layer, CI/CD | [Vikas79-gif](https://github.com/Vikas79-gif) |
 
 Want to be listed here? Open a PR (any app, skill, doc, or roadmap item — see
-[Future Scope](README.md#-future-scope)) and your name goes in this table on merge.
+[Future Scope](README.md#future-scope)) and your name goes in this table on merge.

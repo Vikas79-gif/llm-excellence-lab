@@ -67,7 +67,7 @@ def main():
     for cat in by_cat:
         by_cat[cat].sort(key=lambda e: e["name"].lower())
 
-    lines = [BEGIN, "", "## 🔗 Full App Catalog — every app, linked", ""]
+    lines = [BEGIN, "", '<a id="full-app-catalog"></a>', "## 13 · 🔗 Full App Catalog — every app, linked", ""]
     total = sum(len(by_cat.get(cat, [])) for cat, _ in ORDER)
     lines.append(f"_{total} apps across {len(ORDER)} categories — click any name to jump to its source._")
     lines.append("")

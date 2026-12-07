@@ -1,26 +1,55 @@
+<div align="center">
+
 # 🧪 LLM Excellence Lab
 
 A fully organized, runnable collection of **238 LLM apps & agents** across **15 categories**, built on
 [Shubhamsaboo/awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) — plus an automated
-demo suite, a pinned MCP environment, a Gemini-compatible LLM layer, and everything needed to go
-from a fresh machine to running agents end-to-end.
+demo suite, a pinned MCP environment, and a Gemini-compatible LLM layer that carries a fresh machine
+from clone to running agents end-to-end.
 
-```
-SETUP → ORGANIZE (15 categories) → ENVIRONMENT → CONFIGURE KEYS (.env) → RUN DEMOS → TEST → LAUNCH MCP SUITE → VERIFY → PUSH
-```
+<br>
 
-**In the numbers:** 2,050 tracked files · 238 apps · 15 categories · 7 demo modules · 8 MCP apps · 36+5 passing tests · 3 CI jobs · 10 showcase images
+[![Apps](https://img.shields.io/badge/Apps-238-7c3aed)](README.md#full-app-catalog)
+[![Categories](https://img.shields.io/badge/Categories-15-2ea44f)]
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab)]
+[![Node](https://img.shields.io/badge/Node-18%2B-3c873a)]
+[![MCP suite](https://img.shields.io/badge/MCP%20suite-8%20apps-blueviolet)]
+[![Demos](https://img.shields.io/badge/Demos-7%2F7%20passing-4caf50)]
+[![CI](https://img.shields.io/badge/CI-3%20jobs-informational)]
+[![License](https://img.shields.io/badge/License-Apache--2.0-9e29b6)]
 
-### 📑 Contents
+<br>
 
-**Start here:** Quick Start (60 seconds) → Workflow Diagram → Setup → Run → Deployment
-**Reference:** Repository Layout · Showcase · Protocol Summary (Do / Don't) · Environment Variable Reference · CI/Reproduction Script
-**Diagnose:** Troubleshooting & FAQ · Full App Catalog (all 238 apps, linked)
-**Plan:** Future Scope (near-term → long-term roadmap)
+**SETUP** → **ORGANIZE** → **ENVIRONMENT** → **KEYS (.env)** → **RUN DEMOS** → **TEST** → **LAUNCH MCP SUITE** → **VERIFY** → **PUSH**
+
+</div>
+
+<div align="center">
+
+|  |  |  |  |
+|:---:|:---:|:---:|:---:|
+| **2,050** tracked files | **238** apps | **15** categories | **41** passing tests |
+| **7** demo modules | **8** MCP apps | **3** CI jobs | **10** showcase images |
+
+</div>
+
+### 📑 Table of Contents
+
+| **Getting started** | **Reference** |
+|:--------------------|:--------------|
+| [① Quick Start — 60 seconds](#quick-start) | [⑥ Repository Layout](#layout) |
+| [② Environment Variables](#env-variables) | [⑦ Showcase](#showcase) |
+| [③ Troubleshooting & FAQ](#troubleshooting) | [⑧ Setup](#setup) |
+| [④ Future Scope](#future-scope) | [⑨ Run](#run) |
+| [⑤ Workflow Diagram](#workflow) | [⑩ Deployment](#deployment) |
+|  | [⑪ Protocol Summary](#protocol) |
+|  | [⑫ CI / Reproduction](#ci-reproduction) |
+| **[🔗 Full App Catalog — all 238 apps](#full-app-catalog)** | |
 
 ---
 
-## 🧭 Quick Start (60 seconds)
+<a id="quick-start"></a>
+## 01 · 🧭 Quick Start (60 seconds)
 
 The fastest path from zero to a working agent:
 
@@ -46,7 +75,8 @@ python mcp_run_all_venv.py          # expect "8/8 apps serving"
 
 ---
 
-## 🔑 Environment Variable Reference
+<a id="env-variables"></a>
+## 02 · 🔑 Environment Variables
 
 | Variable | Used by | Required? | Notes |
 |----------|---------|-----------|-------|
@@ -63,7 +93,8 @@ Sidebar fields in each Streamlit UI mirror these — typed values win over `.env
 
 ---
 
-## ❓ Troubleshooting & FAQ
+<a id="troubleshooting"></a>
+## 03 · ❓ Troubleshooting & FAQ
 
 | Symptom | Cause → Fix |
 |---------|-------------|
@@ -85,7 +116,8 @@ Sidebar fields in each Streamlit UI mirror these — typed values win over `.env
 
 ---
 
-## 🔭 Future Scope
+<a id="future-scope"></a>
+## 04 · 🔭 Future Scope
 
 Roadmap — each item is scoped against a real gap in today's repo, ordered by effort.
 
@@ -114,7 +146,8 @@ Roadmap — each item is scoped against a real gap in today's repo, ordered by e
 
 ---
 
-## 🗺️ Workflow Diagram
+<a id="workflow"></a>
+## 05 · 🗺️ Workflow Diagram
 
 ```mermaid
 flowchart TD
@@ -129,11 +162,25 @@ flowchart TD
     I -.->|iterate| E
 
     D -.->|Gemini recipe| D2["OPENAI_BASE_URL=<br/>generativelanguage.googleapis.com<br/>/v1beta/openai/<br/>OPENAI_MODEL=gemini-2.5-flash"]
+
+    classDef prep fill:#0f1c2e,stroke:#3b82f6,color:#cbd5ff;
+    classDef keys fill:#3b1d4a,stroke:#a855f7,color:#f0d4ff;
+    classDef run fill:#0b2e2a,stroke:#10b981,color:#a7f3d0;
+    classDef verify fill:#3a2a12,stroke:#f59e0b,color:#fde68a;
+    classDef ship fill:#1e3a5f,stroke:#38bdf8,color:#bae6fd;
+    classDef gem fill:#2d0f2e,stroke:#ec4899,color:#f9a8d4;
+
+    class A,B,C prep;
+    class D,D2 keys;
+    class E,F,G run;
+    class H verify;
+    class I ship;
 ```
 
 ---
 
-## 📁 Repository Layout
+<a id="layout"></a>
+## 06 · 📁 Repository Layout
 
 | Path | What it is |
 |------|-----------|
@@ -159,7 +206,8 @@ MCP (8) · Chat with X (7) · Memory (7) · Voice (4) · Always-on (2) · Fine-t
 
 ---
 
-## 🖼️ Showcase
+<a id="showcase"></a>
+## 07 · 🖼️ Showcase
 
 Real demos & diagrams from the apps in this repo (all paths are in-tree, so they render on GitHub):
 
@@ -182,7 +230,8 @@ drop a `.png` per app in `docs/showcase/` and add it to the table above).
 
 ---
 
-## ⚙️ Setup (Procedure)
+<a id="setup"></a>
+## 08 · ⚙️ Setup (Procedure)
 
 **Prerequisites:** Python 3.10+ (3.14 tested), Node.js 18+ (for `npx` MCP servers), Docker (GitHub MCP server), ~2 GB disk.
 
@@ -236,7 +285,8 @@ the same pair from its `mcp_agent.config.yaml` `openai:` block. One app
 
 ---
 
-## ▶️ Run (Process)
+<a id="run"></a>
+## 09 · ▶️ Run (Process)
 
 ### A. Master demo suite (all 15 categories, scripted, non-interactive)
 
@@ -297,7 +347,8 @@ pytest test_demos.py -q                                        # demo-suite unit
 
 ---
 
-## 🚀 Deployment
+<a id="deployment"></a>
+## 10 · 🚀 Deployment
 
 ### 1. CI/CD pipeline (GitHub Actions — `lab-ci.yml`)
 
@@ -308,6 +359,15 @@ flowchart LR
     P["push / PR"] --> J1["① demo-suite<br/>run_all_demos.py<br/>7/7 scripted demos"]
     P --> J2["② mcp-tests<br/>pytest mcp_ai_agents<br/>pinned deps (agno 2.9.0, mcp 1.x)"]
     P --> J3["③ launch-check<br/>mcp_run_all.py headless<br/>8 apps → HTTP 200 on 8501-8508"]
+
+    classDef trigger fill:#3a2a12,stroke:#f59e0b,color:#fde68a;
+    classDef job1 fill:#0b2e2a,stroke:#10b981,color:#a7f3d0;
+    classDef job2 fill:#0f1c2e,stroke:#3b82f6,color:#cbd5ff;
+    classDef job3 fill:#2d0f2e,stroke:#ec4899,color:#f9a8d4;
+    class P trigger;
+    class J1 job1;
+    class J2 job2;
+    class J3 job3;
 ```
 
 | Job | Proves | Secrets needed |
@@ -391,7 +451,8 @@ Rules:
 
 ---
 
-## 📋 Protocol Summary (Do / Don't)
+<a id="protocol"></a>
+## 11 · 📋 Protocol Summary (Do / Don't)
 
 | ✅ Do | ❌ Don't |
 |-------|----------|
@@ -403,7 +464,8 @@ Rules:
 
 ---
 
-## 🔁 CI/Reproduction Script (one-liner per stage)
+<a id="ci-reproduction"></a>
+## 12 · 🔁 CI / Reproduction Script (one-liner per stage)
 
 ```bash
 git clone <this-repo> && cd awesome-llm-apps
@@ -420,7 +482,8 @@ python mcp_run_all_venv.py                            # 8/8 UP, HTTP 200
 
 <!-- CATALOG:BEGIN — do not edit between these lines; regenerate with generate_readme_catalog.py -->
 
-## 🔗 Full App Catalog — every app, linked
+<a id="full-app-catalog"></a>
+## 13 · 🔗 Full App Catalog — every app, linked
 
 _238 apps across 15 categories — click any name to jump to its source._
 
